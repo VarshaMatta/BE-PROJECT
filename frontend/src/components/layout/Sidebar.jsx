@@ -1,25 +1,27 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { 
-  TrendingUp, 
-  LayoutDashboard, 
-  Store, 
-  UploadCloud, 
-  Package, 
-  Sparkles, 
-  History, 
-  Settings 
+import {
+  TrendingUp,
+  LayoutDashboard,
+  Store,
+  UploadCloud,
+  Package,
+  LineChart,
+  Activity,
+  Sliders,
+  Sparkles,
 } from 'lucide-react';
 
 export const Sidebar = () => {
   const navItems = [
-    { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { label: 'Shops', path: '/shops', icon: Store },
-    { label: 'Data Upload', path: '/upload', icon: UploadCloud },
-    { label: 'Products', path: '/products', icon: Package },
+    { label: 'Shop Overview', path: '/dashboard', icon: LayoutDashboard },
+    { label: 'My Shop', path: '/shops', icon: Store },
+    { label: 'Upload Sales CSV', path: '/upload', icon: UploadCloud },
+    { label: 'Products & Sales', path: '/products', icon: Package },
+    { label: '7-Day Sales Forecast', path: '/forecasting', icon: LineChart },
+    { label: 'Price & Offer Impact', path: '/price-response', icon: Activity },
+    { label: 'Pricing Rules', path: '/constraints', icon: Sliders },
     { label: 'Recommendations', path: '/recommendations', icon: Sparkles },
-    { label: 'History', path: '/history', icon: History },
-    { label: 'Settings', path: '/settings', icon: Settings },
   ];
 
   return (
@@ -32,7 +34,7 @@ export const Sidebar = () => {
           </div>
           <div>
             <h1 className="font-bold text-lg text-white tracking-tight leading-none">PriceWise</h1>
-            <p className="text-[10px] text-purple-400 font-medium tracking-wide">AI Pricing System</p>
+            <p className="text-[10px] text-purple-400 font-medium tracking-wide">Smart Retail Pricing</p>
           </div>
         </div>
 
@@ -52,7 +54,7 @@ export const Sidebar = () => {
                   }`
                 }
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 flex-shrink-0" />
                 <span>{item.label}</span>
               </NavLink>
             );
@@ -62,8 +64,8 @@ export const Sidebar = () => {
 
       {/* Footer info */}
       <div className="p-4 border-t border-slate-800/60 text-xs text-slate-500">
-        <p className="font-semibold text-slate-400">PriceWise v1.0</p>
-        <p>Constraint-Aware System</p>
+        <p className="font-semibold text-purple-400">PriceWise Stage I</p>
+        <p className="mt-0.5">Retail Decision Support</p>
       </div>
     </aside>
   );

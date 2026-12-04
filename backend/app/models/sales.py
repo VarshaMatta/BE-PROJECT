@@ -12,6 +12,8 @@ class SalesRecord(Base):
     selling_price = Column(Float, nullable=False)
     quantity_sold = Column(Integer, nullable=False)
     promotion = Column(String(100), default="None")
+    discount_pct = Column(Float, default=0.0)
+    inventory = Column(Integer, nullable=True)
 
     product = relationship("Product", back_populates="sales_records")
     upload = relationship("CSVUpload", back_populates="sales_records")

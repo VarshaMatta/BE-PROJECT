@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Package, FileText, ShieldCheck, ArrowUpRight, UploadCloud } from 'lucide-react';
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
+import { Package, FileText, ShieldCheck, ArrowUpRight, UploadCloud, Layers } from 'lucide-react';
+import { ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { useAuth } from '../context/AuthContext';
 import { useShop } from '../context/ShopContext';
 import { StatusBadge } from '../components/common/Badge';
@@ -49,21 +49,23 @@ export const Dashboard = () => {
   }
 
   const chartData = data?.sales_overview_chart || [];
-  const isEmptyData = !data || (data.products_count === 0 && data.sales_records_count === 0);
+  const categoryData = data?.category_breakdown || [];
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Top Greeting Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
             Good Morning, {user?.name.split(' ')[0] || 'Alex'} <span className="text-xl">👋</span>
           </h1>
-          <p className="text-sm text-slate-400 mt-1">Here's what's happening at <span className="font-semibold text-purple-400">{activeShop.shop_name}</span>.</p>
+          <p className="text-sm text-slate-400 mt-1">
+            Decision-support overview for <span className="font-semibold text-purple-400">{activeShop.shop_name}</span>. PriceWise recommends scenarios without auto-changing prices.
+          </p>
         </div>
         <button
           onClick={() => navigate('/upload')}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs shadow-lg shadow-purple-600/30 hover:from-purple-500 hover:to-indigo-500 transition"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs shadow-lg shadow-purple-600/30 hover:from-purple-500 hover:to-indigo-500 transition self-start sm:self-auto"
         >
           <UploadCloud className="w-4 h-4" />
           <span>Upload Sales CSV</span>
@@ -72,7 +74,6 @@ export const Dashboard = () => {
 
       {/* Top 3 KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Products Card */}
         <div className="bg-[#121726] border border-slate-800/80 rounded-2xl p-6 flex items-center justify-between shadow-lg">
           <div>
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Products</p>
@@ -83,7 +84,6 @@ export const Dashboard = () => {
           </div>
         </div>
 
-        {/* Sales Records Card */}
         <div className="bg-[#121726] border border-slate-800/80 rounded-2xl p-6 flex items-center justify-between shadow-lg">
           <div>
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Sales Records</p>
@@ -94,7 +94,6 @@ export const Dashboard = () => {
           </div>
         </div>
 
-        {/* Data Quality Card */}
         <div className="bg-[#121726] border border-slate-800/80 rounded-2xl p-6 flex items-center justify-between shadow-lg">
           <div>
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Data Quality</p>
@@ -108,17 +107,12 @@ export const Dashboard = () => {
 
       {/* Main Content Grid: Chart + Products Needing Attention */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Sales Overview Chart */}
         <div className="lg:col-span-2 bg-[#121726] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-base font-bold text-white">Sales Overview</h2>
-              <p className="text-xs text-slate-400">Historical transaction trends</p>
+              <p className="text-xs text-slate-400">Historical monthly unit volume</p>
             </div>
-            <select className="bg-[#181E30] border border-slate-700 text-xs text-slate-300 rounded-lg px-3 py-1.5 focus:outline-none">
-              <option>Last 6 Months</option>
-              <option>Last 12 Months</option>
-            </select>
           </div>
 
           {chartData.length > 0 ? (
@@ -144,7 +138,7 @@ export const Dashboard = () => {
             <div className="h-64 flex flex-col items-center justify-center text-center text-slate-500 bg-[#181E30]/50 rounded-xl border border-dashed border-slate-800">
               <UploadCloud className="w-10 h-10 mb-2 text-slate-600" />
               <p className="text-xs font-semibold text-slate-400">No Historical Sales Data Uploaded</p>
-              <p className="text-[11px] text-slate-500 mt-1 max-w-xs">Upload your shop's sales transaction CSV to render charts and ML recommendations.</p>
+              <p className="text-[11px] text-slate-500 mt-1 max-w-xs">Upload your shop's sales transaction CSV to render charts and run forecasting models.</p>
               <button
                 onClick={() => navigate('/upload')}
                 className="mt-4 px-4 py-2 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30 text-xs font-semibold hover:bg-purple-600/30"
@@ -155,7 +149,6 @@ export const Dashboard = () => {
           )}
         </div>
 
-        {/* Right Col: Products Needing Attention */}
         <div className="bg-[#121726] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -189,6 +182,60 @@ export const Dashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* Module 2: Category-Wise Sales Analysis */}
+      {categoryData.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-[#121726] border border-slate-800 rounded-2xl p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Layers className="w-4 h-4 text-purple-400" />
+              <h2 className="text-base font-bold text-white">Category-Wise Revenue</h2>
+            </div>
+            <div className="h-56 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={categoryData}>
+                  <XAxis dataKey="category" stroke="#64748B" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(139, 92, 246, 0.12)' }}
+                    contentStyle={{ backgroundColor: '#181E30', borderColor: '#334155', borderRadius: '12px', color: '#FFF' }}
+                  />
+                  <Bar dataKey="total_revenue" name="Revenue (₹)" fill="#8B5CF6" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="bg-[#121726] border border-slate-800 rounded-2xl overflow-hidden">
+            <div className="p-5 border-b border-slate-800 flex items-center justify-between">
+              <h2 className="text-base font-bold text-white">Sales by Category</h2>
+              <span className="text-xs text-slate-400">Your Shop Summary</span>
+            </div>
+            <table className="w-full text-left text-xs text-slate-300">
+              <thead className="bg-[#181E30] text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th className="px-5 py-3">Category</th>
+                  <th className="px-5 py-3">Products</th>
+                  <th className="px-5 py-3">Units Sold</th>
+                  <th className="px-5 py-3">Avg Price</th>
+                  <th className="px-5 py-3 text-right">Revenue</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60">
+                {categoryData.map((cat) => (
+                  <tr key={cat.category} className="hover:bg-slate-900/40">
+                    <td className="px-5 py-3 font-semibold text-white">{cat.category}</td>
+                    <td className="px-5 py-3">{cat.product_count}</td>
+                    <td className="px-5 py-3">{cat.total_units.toLocaleString()}</td>
+                    <td className="px-5 py-3">₹{cat.avg_price.toFixed(2)}</td>
+                    <td className="px-5 py-3 text-right font-bold text-emerald-400">₹{cat.total_revenue.toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

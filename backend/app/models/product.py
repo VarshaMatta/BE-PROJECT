@@ -19,3 +19,4 @@ class Product(Base):
     sales_records = relationship("SalesRecord", back_populates="product", cascade="all, delete-orphan")
     constraint = relationship("ProductConstraint", back_populates="product", uselist=False, cascade="all, delete-orphan")
     recommendations = relationship("RecommendationScenario", back_populates="product", cascade="all, delete-orphan")
+    trained_models = relationship("TrainedModelRecord", back_populates="product", cascade="all, delete-orphan")

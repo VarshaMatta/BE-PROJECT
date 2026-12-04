@@ -88,18 +88,23 @@ export const ProductsList = () => {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-          {['All', 'ML Ready', 'Limited Data', 'Cold Start'].map((tab) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { key: 'All', label: 'All' },
+            { key: 'ML Ready', label: 'Forecast Ready' },
+            { key: 'Limited Data', label: 'Needs More History' },
+            { key: 'Cold Start', label: 'New Product' },
+          ].map((tab) => (
             <button
-              key={tab}
-              onClick={() => setStatusFilter(tab)}
+              key={tab.key}
+              onClick={() => setStatusFilter(tab.key)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-                statusFilter === tab
+                statusFilter === tab.key
                   ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/30'
                   : 'bg-[#181E30] text-slate-400 hover:text-slate-200 border border-slate-700/60'
               }`}
             >
-              {tab} ({counts[tab] || 0})
+              {tab.label} ({counts[tab.key] || 0})
             </button>
           ))}
         </div>
@@ -107,34 +112,35 @@ export const ProductsList = () => {
 
       {/* Products Table Card */}
       <div className="bg-[#121726] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="overflow-x-auto">
         <table className="w-full text-left text-sm text-slate-300">
           <thead className="bg-[#181E30] text-xs font-semibold text-slate-400 border-b border-slate-800">
             <tr>
-              <th className="px-6 py-4">Product</th>
-              <th className="px-6 py-4">Category</th>
-              <th className="px-6 py-4">Records</th>
-              <th className="px-6 py-4">Price Points</th>
-              <th className="px-6 py-4">Status</th>
-              <th className="px-6 py-4 text-right">Action</th>
+              <th className="px-5 py-4 whitespace-nowrap">Product</th>
+              <th className="px-4 py-4 whitespace-nowrap">Category</th>
+              <th className="px-4 py-4 whitespace-nowrap">Records</th>
+              <th className="px-4 py-4 whitespace-nowrap">Price Points</th>
+              <th className="px-4 py-4 whitespace-nowrap">Status</th>
+              <th className="px-5 py-4 text-right whitespace-nowrap">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/60">
             {products.length > 0 ? (
               products.map((p) => (
                 <tr key={p.product_id} className="hover:bg-slate-900/40 transition">
-                  <td className="px-6 py-4 font-semibold text-white">
+                  <td className="px-5 py-4 font-semibold text-white">
                     <div>
                       <p className="text-sm font-bold">{p.product_name}</p>
                       <p className="text-[11px] text-slate-500">ID: {p.external_code} • ₹{p.current_price.toFixed(2)}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-400">{p.category}</td>
-                  <td className="px-6 py-4 text-xs font-medium text-slate-300">{p.record_count}</td>
-                  <td className="px-6 py-4 text-xs font-medium text-slate-300">{p.price_point_count}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-4 text-xs text-slate-400 whitespace-nowrap">{p.category}</td>
+                  <td className="px-4 py-4 text-xs font-medium text-slate-300 whitespace-nowrap">{p.record_count}</td>
+                  <td className="px-4 py-4 text-xs font-medium text-slate-300 whitespace-nowrap">{p.price_point_count}</td>
+                  <td className="px-4 py-4 whitespace-nowrap">
                     <StatusBadge status={p.data_sufficiency_status} />
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-5 py-4 text-right whitespace-nowrap">
                     <button
                       onClick={() => navigate(`/products/${p.product_id}`)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181E30] border border-slate-700 text-purple-400 hover:text-white hover:bg-purple-600 text-xs font-semibold transition"
@@ -156,6 +162,7 @@ export const ProductsList = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

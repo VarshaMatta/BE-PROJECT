@@ -12,6 +12,8 @@ class ProductOut(BaseModel):
     current_price: float
     record_count: Optional[int] = 0
     price_point_count: Optional[int] = 0
+    total_units_sold: Optional[int] = 0
+    total_revenue: Optional[float] = 0.0
     created_at: datetime
 
     class Config:
@@ -23,12 +25,22 @@ class ProductDetailResponse(BaseModel):
     external_code: str
     category: str
     data_sufficiency_status: str
+    sufficiency_note: str
     current_price: float
     mrp: Optional[float] = None
     cost_price: Optional[float] = None
+    available_stock: Optional[int] = None
     history_days: int
     price_point_count: int
     record_count: int
+    non_zero_sales_count: int
+    avg_daily_sales: float
+    total_units_sold: int
+    total_revenue: float
+    min_price_seen: Optional[float] = None
+    max_price_seen: Optional[float] = None
+    price_std: float = 0.0
+    promo_observations: int = 0
     date_range_start: Optional[str] = None
     date_range_end: Optional[str] = None
 

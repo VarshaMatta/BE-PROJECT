@@ -1,0 +1,601 @@
+Date,Product_ID,Product_Name,Category,Selling_Price,Cost_Price,Units_Sold,Promotion_Type,Discount_Percentage,Inventory,MRP
+2026-08-27,MLK101,Amul Milk 1L,Dairy,60.00,52.00,26,None,11.8,140,68.00
+2026-08-28,MLK101,Amul Milk 1L,Dairy,60.00,52.00,34,None,11.8,137,68.00
+2026-08-29,MLK101,Amul Milk 1L,Dairy,60.00,52.00,44,None,11.8,134,68.00
+2026-08-30,MLK101,Amul Milk 1L,Dairy,60.00,52.00,46,None,11.8,131,68.00
+2026-08-31,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,128,68.00
+2026-09-01,MLK101,Amul Milk 1L,Dairy,58.00,52.00,45,Percentage Discount,14.7,125,68.00
+2026-09-02,MLK101,Amul Milk 1L,Dairy,58.00,52.00,44,Percentage Discount,14.7,122,68.00
+2026-09-03,MLK101,Amul Milk 1L,Dairy,60.00,52.00,36,None,11.8,119,68.00
+2026-09-04,MLK101,Amul Milk 1L,Dairy,60.00,52.00,35,None,11.8,116,68.00
+2026-09-05,MLK101,Amul Milk 1L,Dairy,60.00,52.00,44,None,11.8,113,68.00
+2026-09-06,MLK101,Amul Milk 1L,Dairy,60.00,52.00,45,None,11.8,140,68.00
+2026-09-07,MLK101,Amul Milk 1L,Dairy,60.00,52.00,36,None,11.8,137,68.00
+2026-09-08,MLK101,Amul Milk 1L,Dairy,60.00,52.00,34,None,11.8,134,68.00
+2026-09-09,MLK101,Amul Milk 1L,Dairy,60.00,52.00,32,None,11.8,131,68.00
+2026-09-10,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,128,68.00
+2026-09-11,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,125,68.00
+2026-09-12,MLK101,Amul Milk 1L,Dairy,60.00,52.00,39,None,11.8,122,68.00
+2026-09-13,MLK101,Amul Milk 1L,Dairy,60.00,52.00,42,None,11.8,119,68.00
+2026-09-14,MLK101,Amul Milk 1L,Dairy,60.00,52.00,31,None,11.8,116,68.00
+2026-09-15,MLK101,Amul Milk 1L,Dairy,58.00,52.00,35,Percentage Discount,14.7,113,68.00
+2026-09-16,MLK101,Amul Milk 1L,Dairy,58.00,52.00,30,Percentage Discount,14.7,140,68.00
+2026-09-17,MLK101,Amul Milk 1L,Dairy,64.00,52.00,24,None,5.9,137,68.00
+2026-09-18,MLK101,Amul Milk 1L,Dairy,64.00,52.00,26,None,5.9,134,68.00
+2026-09-19,MLK101,Amul Milk 1L,Dairy,64.00,52.00,32,None,5.9,131,68.00
+2026-09-20,MLK101,Amul Milk 1L,Dairy,64.00,52.00,33,None,5.9,128,68.00
+2026-09-21,MLK101,Amul Milk 1L,Dairy,64.00,52.00,25,None,5.9,125,68.00
+2026-09-22,MLK101,Amul Milk 1L,Dairy,64.00,52.00,29,None,5.9,122,68.00
+2026-09-23,MLK101,Amul Milk 1L,Dairy,64.00,52.00,27,None,5.9,119,68.00
+2026-09-24,MLK101,Amul Milk 1L,Dairy,64.00,52.00,28,None,5.9,116,68.00
+2026-09-25,MLK101,Amul Milk 1L,Dairy,64.00,52.00,25,None,5.9,113,68.00
+2026-09-26,MLK101,Amul Milk 1L,Dairy,60.00,52.00,42,None,11.8,140,68.00
+2026-09-27,MLK101,Amul Milk 1L,Dairy,60.00,52.00,43,None,11.8,137,68.00
+2026-09-28,MLK101,Amul Milk 1L,Dairy,60.00,52.00,30,None,11.8,134,68.00
+2026-09-29,MLK101,Amul Milk 1L,Dairy,58.00,52.00,37,Percentage Discount,14.7,131,68.00
+2026-09-30,MLK101,Amul Milk 1L,Dairy,58.00,52.00,44,Percentage Discount,14.7,128,68.00
+2026-10-01,MLK101,Amul Milk 1L,Dairy,60.00,52.00,30,None,11.8,125,68.00
+2026-10-02,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,122,68.00
+2026-10-03,MLK101,Amul Milk 1L,Dairy,60.00,52.00,48,None,11.8,119,68.00
+2026-10-04,MLK101,Amul Milk 1L,Dairy,60.00,52.00,46,None,11.8,116,68.00
+2026-10-05,MLK101,Amul Milk 1L,Dairy,60.00,52.00,34,None,11.8,113,68.00
+2026-10-06,MLK101,Amul Milk 1L,Dairy,60.00,52.00,34,None,11.8,140,68.00
+2026-10-07,MLK101,Amul Milk 1L,Dairy,60.00,52.00,31,None,11.8,137,68.00
+2026-10-08,MLK101,Amul Milk 1L,Dairy,60.00,52.00,32,None,11.8,134,68.00
+2026-10-09,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,131,68.00
+2026-10-10,MLK101,Amul Milk 1L,Dairy,60.00,52.00,40,None,11.8,128,68.00
+2026-10-11,MLK101,Amul Milk 1L,Dairy,60.00,52.00,40,None,11.8,125,68.00
+2026-10-12,MLK101,Amul Milk 1L,Dairy,60.00,52.00,28,None,11.8,122,68.00
+2026-10-13,MLK101,Amul Milk 1L,Dairy,58.00,52.00,41,Percentage Discount,14.7,119,68.00
+2026-10-14,MLK101,Amul Milk 1L,Dairy,58.00,52.00,34,Percentage Discount,14.7,116,68.00
+2026-10-15,MLK101,Amul Milk 1L,Dairy,60.00,52.00,31,None,11.8,113,68.00
+2026-10-16,MLK101,Amul Milk 1L,Dairy,58.00,52.00,37,Percentage Discount,14.7,140,68.00
+2026-10-17,MLK101,Amul Milk 1L,Dairy,58.00,52.00,41,Percentage Discount,14.7,137,68.00
+2026-10-18,MLK101,Amul Milk 1L,Dairy,58.00,52.00,44,Percentage Discount,14.7,134,68.00
+2026-10-19,MLK101,Amul Milk 1L,Dairy,58.00,52.00,33,Percentage Discount,14.7,131,68.00
+2026-10-20,MLK101,Amul Milk 1L,Dairy,58.00,52.00,37,Percentage Discount,14.7,128,68.00
+2026-10-21,MLK101,Amul Milk 1L,Dairy,58.00,52.00,31,Percentage Discount,14.7,125,68.00
+2026-10-22,MLK101,Amul Milk 1L,Dairy,58.00,52.00,35,Percentage Discount,14.7,122,68.00
+2026-10-23,MLK101,Amul Milk 1L,Dairy,58.00,52.00,32,Percentage Discount,14.7,119,68.00
+2026-10-24,MLK101,Amul Milk 1L,Dairy,58.00,52.00,46,Percentage Discount,14.7,116,68.00
+2026-10-25,MLK101,Amul Milk 1L,Dairy,58.00,52.00,50,Percentage Discount,14.7,113,68.00
+2026-10-26,MLK101,Amul Milk 1L,Dairy,68.00,52.00,27,None,0.0,140,68.00
+2026-10-27,MLK101,Amul Milk 1L,Dairy,58.00,52.00,41,Percentage Discount,14.7,137,68.00
+2026-10-28,MLK101,Amul Milk 1L,Dairy,58.00,52.00,39,Percentage Discount,14.7,134,68.00
+2026-10-29,MLK101,Amul Milk 1L,Dairy,68.00,52.00,27,None,0.0,131,68.00
+2026-10-30,MLK101,Amul Milk 1L,Dairy,68.00,52.00,31,None,0.0,128,68.00
+2026-10-31,MLK101,Amul Milk 1L,Dairy,68.00,52.00,39,None,0.0,125,68.00
+2026-11-01,MLK101,Amul Milk 1L,Dairy,68.00,52.00,38,None,0.0,122,68.00
+2026-11-02,MLK101,Amul Milk 1L,Dairy,68.00,52.00,26,None,0.0,119,68.00
+2026-11-03,MLK101,Amul Milk 1L,Dairy,68.00,52.00,31,None,0.0,116,68.00
+2026-11-04,MLK101,Amul Milk 1L,Dairy,68.00,52.00,25,None,0.0,113,68.00
+2026-11-05,MLK101,Amul Milk 1L,Dairy,62.00,52.00,32,None,8.8,140,68.00
+2026-11-06,MLK101,Amul Milk 1L,Dairy,62.00,52.00,33,None,8.8,137,68.00
+2026-11-07,MLK101,Amul Milk 1L,Dairy,62.00,52.00,44,None,8.8,134,68.00
+2026-11-08,MLK101,Amul Milk 1L,Dairy,62.00,52.00,38,None,8.8,131,68.00
+2026-11-09,MLK101,Amul Milk 1L,Dairy,62.00,52.00,29,None,8.8,128,68.00
+2026-11-10,MLK101,Amul Milk 1L,Dairy,58.00,52.00,41,Percentage Discount,14.7,125,68.00
+2026-11-11,MLK101,Amul Milk 1L,Dairy,58.00,52.00,37,Percentage Discount,14.7,122,68.00
+2026-11-12,MLK101,Amul Milk 1L,Dairy,62.00,52.00,26,None,8.8,119,68.00
+2026-11-13,MLK101,Amul Milk 1L,Dairy,62.00,52.00,29,None,8.8,116,68.00
+2026-11-14,MLK101,Amul Milk 1L,Dairy,62.00,52.00,35,None,8.8,113,68.00
+2026-11-15,MLK101,Amul Milk 1L,Dairy,68.00,52.00,32,None,0.0,140,68.00
+2026-11-16,MLK101,Amul Milk 1L,Dairy,68.00,52.00,26,None,0.0,137,68.00
+2026-11-17,MLK101,Amul Milk 1L,Dairy,68.00,52.00,26,None,0.0,134,68.00
+2026-11-18,MLK101,Amul Milk 1L,Dairy,68.00,52.00,23,None,0.0,131,68.00
+2026-11-19,MLK101,Amul Milk 1L,Dairy,68.00,52.00,23,None,0.0,128,68.00
+2026-11-20,MLK101,Amul Milk 1L,Dairy,68.00,52.00,21,None,0.0,125,68.00
+2026-11-21,MLK101,Amul Milk 1L,Dairy,68.00,52.00,31,None,0.0,122,68.00
+2026-11-22,MLK101,Amul Milk 1L,Dairy,68.00,52.00,30,None,0.0,119,68.00
+2026-11-23,MLK101,Amul Milk 1L,Dairy,68.00,52.00,22,None,0.0,116,68.00
+2026-11-24,MLK101,Amul Milk 1L,Dairy,58.00,52.00,37,Percentage Discount,14.7,113,68.00
+2026-11-25,MLK101,Amul Milk 1L,Dairy,58.00,52.00,41,Percentage Discount,14.7,140,68.00
+2026-11-26,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,137,68.00
+2026-11-27,MLK101,Amul Milk 1L,Dairy,60.00,52.00,33,None,11.8,134,68.00
+2026-11-28,MLK101,Amul Milk 1L,Dairy,60.00,52.00,37,None,11.8,131,68.00
+2026-11-29,MLK101,Amul Milk 1L,Dairy,60.00,52.00,46,None,11.8,128,68.00
+2026-11-30,MLK101,Amul Milk 1L,Dairy,60.00,52.00,34,None,11.8,125,68.00
+2026-12-01,MLK101,Amul Milk 1L,Dairy,60.00,52.00,37,None,11.8,122,68.00
+2026-12-02,MLK101,Amul Milk 1L,Dairy,60.00,52.00,36,None,11.8,119,68.00
+2026-12-03,MLK101,Amul Milk 1L,Dairy,60.00,52.00,37,None,11.8,116,68.00
+2026-12-04,MLK101,Amul Milk 1L,Dairy,60.00,52.00,36,None,11.8,113,68.00
+2026-08-27,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,37,None,5.0,120,40.00
+2026-08-28,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,36,None,5.0,117,40.00
+2026-08-29,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,44,None,5.0,114,40.00
+2026-08-30,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,50,None,5.0,111,40.00
+2026-08-31,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,34,None,5.0,108,40.00
+2026-09-01,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,56,Percentage Discount,20.0,105,40.00
+2026-09-02,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,59,Percentage Discount,20.0,102,40.00
+2026-09-03,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,37,None,5.0,99,40.00
+2026-09-04,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,41,None,5.0,96,40.00
+2026-09-05,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,46,None,5.0,93,40.00
+2026-09-06,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,78,Percentage Discount,20.0,120,40.00
+2026-09-07,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,55,Percentage Discount,20.0,117,40.00
+2026-09-08,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,58,Percentage Discount,20.0,114,40.00
+2026-09-09,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,54,Percentage Discount,20.0,111,40.00
+2026-09-10,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,53,Percentage Discount,20.0,108,40.00
+2026-09-11,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,56,Percentage Discount,20.0,105,40.00
+2026-09-12,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,70,Percentage Discount,20.0,102,40.00
+2026-09-13,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,73,Percentage Discount,20.0,99,40.00
+2026-09-14,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,46,Percentage Discount,20.0,96,40.00
+2026-09-15,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,48,Percentage Discount,20.0,93,40.00
+2026-09-16,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,46,Percentage Discount,20.0,120,40.00
+2026-09-17,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,32,None,10.0,117,40.00
+2026-09-18,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,38,None,10.0,114,40.00
+2026-09-19,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,44,None,10.0,111,40.00
+2026-09-20,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,43,None,10.0,108,40.00
+2026-09-21,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,36,None,10.0,105,40.00
+2026-09-22,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,33,None,10.0,102,40.00
+2026-09-23,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,33,None,10.0,99,40.00
+2026-09-24,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,33,None,10.0,96,40.00
+2026-09-25,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,33,None,10.0,93,40.00
+2026-09-26,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,71,Percentage Discount,20.0,120,40.00
+2026-09-27,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,65,Percentage Discount,20.0,117,40.00
+2026-09-28,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,52,Percentage Discount,20.0,114,40.00
+2026-09-29,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,58,Percentage Discount,20.0,111,40.00
+2026-09-30,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,52,Percentage Discount,20.0,108,40.00
+2026-10-01,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,58,Percentage Discount,20.0,105,40.00
+2026-10-02,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,60,Percentage Discount,20.0,102,40.00
+2026-10-03,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,83,Percentage Discount,20.0,99,40.00
+2026-10-04,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,80,Percentage Discount,20.0,96,40.00
+2026-10-05,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,58,Percentage Discount,20.0,93,40.00
+2026-10-06,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,43,None,10.0,120,40.00
+2026-10-07,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,38,None,10.0,117,40.00
+2026-10-08,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,42,None,10.0,114,40.00
+2026-10-09,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,43,None,10.0,111,40.00
+2026-10-10,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,50,None,10.0,108,40.00
+2026-10-11,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,49,None,10.0,105,40.00
+2026-10-12,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,35,None,10.0,102,40.00
+2026-10-13,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,51,Percentage Discount,20.0,99,40.00
+2026-10-14,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,45,Percentage Discount,20.0,96,40.00
+2026-10-15,BRD202,Whole Wheat Bread,Bakery,36.00,25.00,37,None,10.0,93,40.00
+2026-10-16,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,36,None,15.0,120,40.00
+2026-10-17,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,48,None,15.0,117,40.00
+2026-10-18,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,48,None,15.0,114,40.00
+2026-10-19,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,33,None,15.0,111,40.00
+2026-10-20,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,35,None,15.0,108,40.00
+2026-10-21,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,40,None,15.0,105,40.00
+2026-10-22,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,36,None,15.0,102,40.00
+2026-10-23,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,36,None,15.0,99,40.00
+2026-10-24,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,47,None,15.0,96,40.00
+2026-10-25,BRD202,Whole Wheat Bread,Bakery,34.00,25.00,50,None,15.0,93,40.00
+2026-10-26,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,51,Percentage Discount,20.0,120,40.00
+2026-10-27,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,52,Percentage Discount,20.0,117,40.00
+2026-10-28,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,57,Percentage Discount,20.0,114,40.00
+2026-10-29,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,58,Percentage Discount,20.0,111,40.00
+2026-10-30,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,61,Percentage Discount,20.0,108,40.00
+2026-10-31,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,76,Percentage Discount,20.0,105,40.00
+2026-11-01,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,73,Percentage Discount,20.0,102,40.00
+2026-11-02,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,59,Percentage Discount,20.0,99,40.00
+2026-11-03,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,59,Percentage Discount,20.0,96,40.00
+2026-11-04,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,57,Percentage Discount,20.0,93,40.00
+2026-11-05,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,35,None,5.0,120,40.00
+2026-11-06,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,39,None,5.0,117,40.00
+2026-11-07,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,45,None,5.0,114,40.00
+2026-11-08,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,48,None,5.0,111,40.00
+2026-11-09,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,34,None,5.0,108,40.00
+2026-11-10,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,55,Percentage Discount,20.0,105,40.00
+2026-11-11,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,45,Percentage Discount,20.0,102,40.00
+2026-11-12,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,31,None,5.0,99,40.00
+2026-11-13,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,36,None,5.0,96,40.00
+2026-11-14,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,47,None,5.0,93,40.00
+2026-11-15,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,37,None,0.0,120,40.00
+2026-11-16,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,28,None,0.0,117,40.00
+2026-11-17,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,33,None,0.0,114,40.00
+2026-11-18,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,27,None,0.0,111,40.00
+2026-11-19,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,24,None,0.0,108,40.00
+2026-11-20,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,33,None,0.0,105,40.00
+2026-11-21,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,43,None,0.0,102,40.00
+2026-11-22,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,43,None,0.0,99,40.00
+2026-11-23,BRD202,Whole Wheat Bread,Bakery,40.00,25.00,31,None,0.0,96,40.00
+2026-11-24,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,49,Percentage Discount,20.0,93,40.00
+2026-11-25,BRD202,Whole Wheat Bread,Bakery,32.00,25.00,53,Percentage Discount,20.0,120,40.00
+2026-11-26,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,34,None,5.0,117,40.00
+2026-11-27,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,36,None,5.0,114,40.00
+2026-11-28,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,44,None,5.0,111,40.00
+2026-11-29,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,49,None,5.0,108,40.00
+2026-11-30,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,39,None,5.0,105,40.00
+2026-12-01,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,42,None,5.0,102,40.00
+2026-12-02,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,39,None,5.0,99,40.00
+2026-12-03,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,37,None,5.0,96,40.00
+2026-12-04,BRD202,Whole Wheat Bread,Bakery,38.00,25.00,38,None,5.0,93,40.00
+2026-08-27,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,78,Percentage Discount,28.0,200,25.00
+2026-08-28,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,77,Percentage Discount,28.0,197,25.00
+2026-08-29,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,104,Percentage Discount,28.0,194,25.00
+2026-08-30,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,111,Percentage Discount,28.0,191,25.00
+2026-08-31,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,91,Percentage Discount,28.0,188,25.00
+2026-09-01,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,85,Percentage Discount,28.0,185,25.00
+2026-09-02,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,85,Percentage Discount,28.0,182,25.00
+2026-09-03,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,88,Percentage Discount,28.0,179,25.00
+2026-09-04,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,85,Percentage Discount,28.0,176,25.00
+2026-09-05,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,113,Percentage Discount,28.0,173,25.00
+2026-09-06,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,114,Percentage Discount,28.0,200,25.00
+2026-09-07,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,85,Percentage Discount,28.0,197,25.00
+2026-09-08,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,82,Percentage Discount,28.0,194,25.00
+2026-09-09,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,81,Percentage Discount,28.0,191,25.00
+2026-09-10,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,81,Percentage Discount,28.0,188,25.00
+2026-09-11,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,79,Percentage Discount,28.0,185,25.00
+2026-09-12,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,102,Percentage Discount,28.0,182,25.00
+2026-09-13,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,106,Percentage Discount,28.0,179,25.00
+2026-09-14,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,75,Percentage Discount,28.0,176,25.00
+2026-09-15,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,74,Percentage Discount,28.0,173,25.00
+2026-09-16,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,68,Percentage Discount,28.0,200,25.00
+2026-09-17,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,52,None,12.0,197,25.00
+2026-09-18,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,40,None,12.0,194,25.00
+2026-09-19,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,61,None,12.0,191,25.00
+2026-09-20,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,58,None,12.0,188,25.00
+2026-09-21,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,47,None,12.0,185,25.00
+2026-09-22,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,42,None,12.0,182,25.00
+2026-09-23,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,44,None,12.0,179,25.00
+2026-09-24,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,50,None,12.0,176,25.00
+2026-09-25,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,51,None,12.0,173,25.00
+2026-09-26,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,59,None,0.0,200,25.00
+2026-09-27,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,59,None,0.0,197,25.00
+2026-09-28,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,46,None,0.0,194,25.00
+2026-09-29,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,87,Percentage Discount,28.0,191,25.00
+2026-09-30,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,84,Percentage Discount,28.0,188,25.00
+2026-10-01,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,44,None,0.0,185,25.00
+2026-10-02,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,48,None,0.0,182,25.00
+2026-10-03,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,62,None,0.0,179,25.00
+2026-10-04,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,65,None,0.0,176,25.00
+2026-10-05,BIS303,Butter Biscuits 200g,Snacks,25.00,14.00,46,None,0.0,173,25.00
+2026-10-06,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,89,Percentage Discount,28.0,200,25.00
+2026-10-07,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,82,Percentage Discount,28.0,197,25.00
+2026-10-08,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,83,Percentage Discount,28.0,194,25.00
+2026-10-09,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,84,Percentage Discount,28.0,191,25.00
+2026-10-10,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,116,Percentage Discount,28.0,188,25.00
+2026-10-11,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,107,Percentage Discount,28.0,185,25.00
+2026-10-12,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,79,Percentage Discount,28.0,182,25.00
+2026-10-13,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,78,Percentage Discount,28.0,179,25.00
+2026-10-14,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,74,Percentage Discount,28.0,176,25.00
+2026-10-15,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,74,Percentage Discount,28.0,173,25.00
+2026-10-16,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,39,None,12.0,200,25.00
+2026-10-17,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,64,None,12.0,197,25.00
+2026-10-18,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,56,None,12.0,194,25.00
+2026-10-19,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,47,None,12.0,191,25.00
+2026-10-20,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,45,None,12.0,188,25.00
+2026-10-21,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,43,None,12.0,185,25.00
+2026-10-22,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,45,None,12.0,182,25.00
+2026-10-23,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,47,None,12.0,179,25.00
+2026-10-24,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,59,None,12.0,176,25.00
+2026-10-25,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,68,None,12.0,173,25.00
+2026-10-26,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,81,Percentage Discount,28.0,200,25.00
+2026-10-27,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,85,Percentage Discount,28.0,197,25.00
+2026-10-28,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,78,Percentage Discount,28.0,194,25.00
+2026-10-29,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,89,Percentage Discount,28.0,191,25.00
+2026-10-30,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,82,Percentage Discount,28.0,188,25.00
+2026-10-31,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,114,Percentage Discount,28.0,185,25.00
+2026-11-01,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,122,Percentage Discount,28.0,182,25.00
+2026-11-02,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,89,Percentage Discount,28.0,179,25.00
+2026-11-03,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,92,Percentage Discount,28.0,176,25.00
+2026-11-04,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,89,Percentage Discount,28.0,173,25.00
+2026-11-05,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,88,Percentage Discount,28.0,200,25.00
+2026-11-06,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,82,Percentage Discount,28.0,197,25.00
+2026-11-07,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,113,Percentage Discount,28.0,194,25.00
+2026-11-08,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,107,Percentage Discount,28.0,191,25.00
+2026-11-09,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,76,Percentage Discount,28.0,188,25.00
+2026-11-10,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,76,Percentage Discount,28.0,185,25.00
+2026-11-11,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,76,Percentage Discount,28.0,182,25.00
+2026-11-12,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,72,Percentage Discount,28.0,179,25.00
+2026-11-13,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,71,Percentage Discount,28.0,176,25.00
+2026-11-14,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,96,Percentage Discount,28.0,173,25.00
+2026-11-15,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,68,None,20.0,200,25.00
+2026-11-16,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,48,None,20.0,197,25.00
+2026-11-17,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,52,None,20.0,194,25.00
+2026-11-18,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,46,None,20.0,191,25.00
+2026-11-19,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,51,None,20.0,188,25.00
+2026-11-20,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,56,None,20.0,185,25.00
+2026-11-21,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,71,None,20.0,182,25.00
+2026-11-22,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,72,None,20.0,179,25.00
+2026-11-23,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,56,None,20.0,176,25.00
+2026-11-24,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,77,Percentage Discount,28.0,173,25.00
+2026-11-25,BIS303,Butter Biscuits 200g,Snacks,18.00,14.00,80,Percentage Discount,28.0,200,25.00
+2026-11-26,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,50,None,12.0,197,25.00
+2026-11-27,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,56,None,12.0,194,25.00
+2026-11-28,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,71,None,12.0,191,25.00
+2026-11-29,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,71,None,12.0,188,25.00
+2026-11-30,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,52,None,12.0,185,25.00
+2026-12-01,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,51,None,12.0,182,25.00
+2026-12-02,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,58,None,12.0,179,25.00
+2026-12-03,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,61,None,12.0,176,25.00
+2026-12-04,BIS303,Butter Biscuits 200g,Snacks,22.00,14.00,53,None,12.0,173,25.00
+2026-08-27,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,85,160.00
+2026-08-28,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,15,None,7.5,82,160.00
+2026-08-29,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,20,None,7.5,79,160.00
+2026-08-30,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,27,None,7.5,76,160.00
+2026-08-31,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,73,160.00
+2026-09-01,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,26,Percentage Discount,17.5,70,160.00
+2026-09-02,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,29,Percentage Discount,17.5,67,160.00
+2026-09-03,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,64,160.00
+2026-09-04,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,16,None,7.5,61,160.00
+2026-09-05,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,24,None,7.5,58,160.00
+2026-09-06,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,34,Percentage Discount,17.5,85,160.00
+2026-09-07,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,24,Percentage Discount,17.5,82,160.00
+2026-09-08,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,22,Percentage Discount,17.5,79,160.00
+2026-09-09,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,26,Percentage Discount,17.5,76,160.00
+2026-09-10,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,21,Percentage Discount,17.5,73,160.00
+2026-09-11,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,70,160.00
+2026-09-12,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,28,Percentage Discount,17.5,67,160.00
+2026-09-13,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,27,Percentage Discount,17.5,64,160.00
+2026-09-14,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,61,160.00
+2026-09-15,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,20,Percentage Discount,17.5,58,160.00
+2026-09-16,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,21,Percentage Discount,17.5,85,160.00
+2026-09-17,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,16,None,7.5,82,160.00
+2026-09-18,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,13,None,7.5,79,160.00
+2026-09-19,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,20,None,7.5,76,160.00
+2026-09-20,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,73,160.00
+2026-09-21,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,14,None,7.5,70,160.00
+2026-09-22,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,14,None,7.5,67,160.00
+2026-09-23,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,64,160.00
+2026-09-24,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,61,160.00
+2026-09-25,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,16,None,7.5,58,160.00
+2026-09-26,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,19,None,0.0,85,160.00
+2026-09-27,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,22,None,0.0,82,160.00
+2026-09-28,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,17,None,0.0,79,160.00
+2026-09-29,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,76,160.00
+2026-09-30,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,25,Percentage Discount,17.5,73,160.00
+2026-10-01,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,19,None,0.0,70,160.00
+2026-10-02,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,16,None,0.0,67,160.00
+2026-10-03,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,22,None,0.0,64,160.00
+2026-10-04,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,20,None,0.0,61,160.00
+2026-10-05,OAT606,Rolled Oats 1kg,Staples,160.00,115.00,19,None,0.0,58,160.00
+2026-10-06,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,17,None,7.5,85,160.00
+2026-10-07,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,19,None,7.5,82,160.00
+2026-10-08,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,18,None,7.5,79,160.00
+2026-10-09,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,17,None,7.5,76,160.00
+2026-10-10,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,23,None,7.5,73,160.00
+2026-10-11,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,24,None,7.5,70,160.00
+2026-10-12,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,15,None,7.5,67,160.00
+2026-10-13,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,21,Percentage Discount,17.5,64,160.00
+2026-10-14,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,61,160.00
+2026-10-15,OAT606,Rolled Oats 1kg,Staples,148.00,115.00,14,None,7.5,58,160.00
+2026-10-16,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,17,None,12.5,85,160.00
+2026-10-17,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,20,None,12.5,82,160.00
+2026-10-18,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,26,None,12.5,79,160.00
+2026-10-19,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,16,None,12.5,76,160.00
+2026-10-20,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,18,None,12.5,73,160.00
+2026-10-21,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,70,160.00
+2026-10-22,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,19,None,12.5,67,160.00
+2026-10-23,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,17,None,12.5,64,160.00
+2026-10-24,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,22,None,12.5,61,160.00
+2026-10-25,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,23,None,12.5,58,160.00
+2026-10-26,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,20,None,12.5,85,160.00
+2026-10-27,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,21,Percentage Discount,17.5,82,160.00
+2026-10-28,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,79,160.00
+2026-10-29,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,20,None,12.5,76,160.00
+2026-10-30,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,21,None,12.5,73,160.00
+2026-10-31,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,25,None,12.5,70,160.00
+2026-11-01,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,24,None,12.5,67,160.00
+2026-11-02,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,19,None,12.5,64,160.00
+2026-11-03,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,18,None,12.5,61,160.00
+2026-11-04,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,21,None,12.5,58,160.00
+2026-11-05,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,23,None,12.5,85,160.00
+2026-11-06,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,20,None,12.5,82,160.00
+2026-11-07,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,27,None,12.5,79,160.00
+2026-11-08,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,25,None,12.5,76,160.00
+2026-11-09,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,18,None,12.5,73,160.00
+2026-11-10,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,70,160.00
+2026-11-11,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,25,Percentage Discount,17.5,67,160.00
+2026-11-12,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,18,None,12.5,64,160.00
+2026-11-13,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,17,None,12.5,61,160.00
+2026-11-14,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,24,None,12.5,58,160.00
+2026-11-15,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,23,None,12.5,85,160.00
+2026-11-16,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,82,160.00
+2026-11-17,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,79,160.00
+2026-11-18,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,76,160.00
+2026-11-19,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,73,160.00
+2026-11-20,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,15,None,12.5,70,160.00
+2026-11-21,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,21,None,12.5,67,160.00
+2026-11-22,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,23,None,12.5,64,160.00
+2026-11-23,OAT606,Rolled Oats 1kg,Staples,140.00,115.00,18,None,12.5,61,160.00
+2026-11-24,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,25,Percentage Discount,17.5,58,160.00
+2026-11-25,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,85,160.00
+2026-11-26,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,26,Percentage Discount,17.5,82,160.00
+2026-11-27,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,23,Percentage Discount,17.5,79,160.00
+2026-11-28,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,31,Percentage Discount,17.5,76,160.00
+2026-11-29,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,33,Percentage Discount,17.5,73,160.00
+2026-11-30,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,24,Percentage Discount,17.5,70,160.00
+2026-12-01,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,25,Percentage Discount,17.5,67,160.00
+2026-12-02,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,27,Percentage Discount,17.5,64,160.00
+2026-12-03,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,28,Percentage Discount,17.5,61,160.00
+2026-12-04,OAT606,Rolled Oats 1kg,Staples,132.00,115.00,26,Percentage Discount,17.5,58,160.00
+2026-08-27,CHP505,Masala Chips 100g,Snacks,18.00,12.00,41,None,10.0,110,20.00
+2026-08-28,CHP505,Masala Chips 100g,Snacks,18.00,12.00,44,None,10.0,107,20.00
+2026-08-29,CHP505,Masala Chips 100g,Snacks,18.00,12.00,61,None,10.0,104,20.00
+2026-08-30,CHP505,Masala Chips 100g,Snacks,18.00,12.00,62,None,10.0,101,20.00
+2026-08-31,CHP505,Masala Chips 100g,Snacks,18.00,12.00,49,None,10.0,98,20.00
+2026-09-01,CHP505,Masala Chips 100g,Snacks,15.00,12.00,66,Percentage Discount,25.0,95,20.00
+2026-09-02,CHP505,Masala Chips 100g,Snacks,15.00,12.00,70,Percentage Discount,25.0,92,20.00
+2026-09-03,CHP505,Masala Chips 100g,Snacks,18.00,12.00,47,None,10.0,89,20.00
+2026-09-04,CHP505,Masala Chips 100g,Snacks,18.00,12.00,51,None,10.0,86,20.00
+2026-09-05,CHP505,Masala Chips 100g,Snacks,18.00,12.00,64,None,10.0,83,20.00
+2026-09-06,CHP505,Masala Chips 100g,Snacks,20.00,12.00,54,None,0.0,110,20.00
+2026-09-07,CHP505,Masala Chips 100g,Snacks,20.00,12.00,33,None,0.0,107,20.00
+2026-09-08,CHP505,Masala Chips 100g,Snacks,20.00,12.00,43,None,0.0,104,20.00
+2026-09-09,CHP505,Masala Chips 100g,Snacks,20.00,12.00,35,None,0.0,101,20.00
+2026-09-10,CHP505,Masala Chips 100g,Snacks,20.00,12.00,39,None,0.0,98,20.00
+2026-09-11,CHP505,Masala Chips 100g,Snacks,20.00,12.00,34,None,0.0,95,20.00
+2026-09-12,CHP505,Masala Chips 100g,Snacks,20.00,12.00,53,None,0.0,92,20.00
+2026-09-13,CHP505,Masala Chips 100g,Snacks,20.00,12.00,45,None,0.0,89,20.00
+2026-09-14,CHP505,Masala Chips 100g,Snacks,20.00,12.00,36,None,0.0,86,20.00
+2026-09-15,CHP505,Masala Chips 100g,Snacks,15.00,12.00,52,Percentage Discount,25.0,83,20.00
+2026-09-16,CHP505,Masala Chips 100g,Snacks,15.00,12.00,53,Percentage Discount,25.0,110,20.00
+2026-09-17,CHP505,Masala Chips 100g,Snacks,17.00,12.00,38,None,15.0,107,20.00
+2026-09-18,CHP505,Masala Chips 100g,Snacks,17.00,12.00,42,None,15.0,104,20.00
+2026-09-19,CHP505,Masala Chips 100g,Snacks,17.00,12.00,51,None,15.0,101,20.00
+2026-09-20,CHP505,Masala Chips 100g,Snacks,17.00,12.00,48,None,15.0,98,20.00
+2026-09-21,CHP505,Masala Chips 100g,Snacks,17.00,12.00,35,None,15.0,95,20.00
+2026-09-22,CHP505,Masala Chips 100g,Snacks,17.00,12.00,41,None,15.0,92,20.00
+2026-09-23,CHP505,Masala Chips 100g,Snacks,17.00,12.00,44,None,15.0,89,20.00
+2026-09-24,CHP505,Masala Chips 100g,Snacks,17.00,12.00,42,None,15.0,86,20.00
+2026-09-25,CHP505,Masala Chips 100g,Snacks,17.00,12.00,47,None,15.0,83,20.00
+2026-09-26,CHP505,Masala Chips 100g,Snacks,17.00,12.00,59,None,15.0,110,20.00
+2026-09-27,CHP505,Masala Chips 100g,Snacks,17.00,12.00,63,None,15.0,107,20.00
+2026-09-28,CHP505,Masala Chips 100g,Snacks,17.00,12.00,44,None,15.0,104,20.00
+2026-09-29,CHP505,Masala Chips 100g,Snacks,15.00,12.00,69,Percentage Discount,25.0,101,20.00
+2026-09-30,CHP505,Masala Chips 100g,Snacks,15.00,12.00,65,Percentage Discount,25.0,98,20.00
+2026-10-01,CHP505,Masala Chips 100g,Snacks,17.00,12.00,52,None,15.0,95,20.00
+2026-10-02,CHP505,Masala Chips 100g,Snacks,17.00,12.00,50,None,15.0,92,20.00
+2026-10-03,CHP505,Masala Chips 100g,Snacks,17.00,12.00,64,None,15.0,89,20.00
+2026-10-04,CHP505,Masala Chips 100g,Snacks,17.00,12.00,70,None,15.0,86,20.00
+2026-10-05,CHP505,Masala Chips 100g,Snacks,17.00,12.00,47,None,15.0,83,20.00
+2026-10-06,CHP505,Masala Chips 100g,Snacks,18.00,12.00,45,None,10.0,110,20.00
+2026-10-07,CHP505,Masala Chips 100g,Snacks,18.00,12.00,52,None,10.0,107,20.00
+2026-10-08,CHP505,Masala Chips 100g,Snacks,18.00,12.00,43,None,10.0,104,20.00
+2026-10-09,CHP505,Masala Chips 100g,Snacks,18.00,12.00,47,None,10.0,101,20.00
+2026-10-10,CHP505,Masala Chips 100g,Snacks,18.00,12.00,53,None,10.0,98,20.00
+2026-10-11,CHP505,Masala Chips 100g,Snacks,18.00,12.00,53,None,10.0,95,20.00
+2026-10-12,CHP505,Masala Chips 100g,Snacks,18.00,12.00,38,None,10.0,92,20.00
+2026-10-13,CHP505,Masala Chips 100g,Snacks,15.00,12.00,64,Percentage Discount,25.0,89,20.00
+2026-10-14,CHP505,Masala Chips 100g,Snacks,15.00,12.00,56,Percentage Discount,25.0,86,20.00
+2026-10-15,CHP505,Masala Chips 100g,Snacks,18.00,12.00,35,None,10.0,83,20.00
+2026-10-16,CHP505,Masala Chips 100g,Snacks,20.00,12.00,34,None,0.0,110,20.00
+2026-10-17,CHP505,Masala Chips 100g,Snacks,20.00,12.00,39,None,0.0,107,20.00
+2026-10-18,CHP505,Masala Chips 100g,Snacks,20.00,12.00,42,None,0.0,104,20.00
+2026-10-19,CHP505,Masala Chips 100g,Snacks,20.00,12.00,31,None,0.0,101,20.00
+2026-10-20,CHP505,Masala Chips 100g,Snacks,20.00,12.00,29,None,0.0,98,20.00
+2026-10-21,CHP505,Masala Chips 100g,Snacks,20.00,12.00,32,None,0.0,95,20.00
+2026-10-22,CHP505,Masala Chips 100g,Snacks,20.00,12.00,39,None,0.0,92,20.00
+2026-10-23,CHP505,Masala Chips 100g,Snacks,20.00,12.00,41,None,0.0,89,20.00
+2026-10-24,CHP505,Masala Chips 100g,Snacks,20.00,12.00,43,None,0.0,86,20.00
+2026-10-25,CHP505,Masala Chips 100g,Snacks,20.00,12.00,45,None,0.0,83,20.00
+2026-10-26,CHP505,Masala Chips 100g,Snacks,18.00,12.00,38,None,10.0,110,20.00
+2026-10-27,CHP505,Masala Chips 100g,Snacks,15.00,12.00,66,Percentage Discount,25.0,107,20.00
+2026-10-28,CHP505,Masala Chips 100g,Snacks,15.00,12.00,67,Percentage Discount,25.0,104,20.00
+2026-10-29,CHP505,Masala Chips 100g,Snacks,18.00,12.00,43,None,10.0,101,20.00
+2026-10-30,CHP505,Masala Chips 100g,Snacks,18.00,12.00,48,None,10.0,98,20.00
+2026-10-31,CHP505,Masala Chips 100g,Snacks,18.00,12.00,63,None,10.0,95,20.00
+2026-11-01,CHP505,Masala Chips 100g,Snacks,18.00,12.00,61,None,10.0,92,20.00
+2026-11-02,CHP505,Masala Chips 100g,Snacks,18.00,12.00,48,None,10.0,89,20.00
+2026-11-03,CHP505,Masala Chips 100g,Snacks,18.00,12.00,46,None,10.0,86,20.00
+2026-11-04,CHP505,Masala Chips 100g,Snacks,18.00,12.00,43,None,10.0,83,20.00
+2026-11-05,CHP505,Masala Chips 100g,Snacks,20.00,12.00,39,None,0.0,110,20.00
+2026-11-06,CHP505,Masala Chips 100g,Snacks,20.00,12.00,35,None,0.0,107,20.00
+2026-11-07,CHP505,Masala Chips 100g,Snacks,20.00,12.00,52,None,0.0,104,20.00
+2026-11-08,CHP505,Masala Chips 100g,Snacks,20.00,12.00,50,None,0.0,101,20.00
+2026-11-09,CHP505,Masala Chips 100g,Snacks,20.00,12.00,34,None,0.0,98,20.00
+2026-11-10,CHP505,Masala Chips 100g,Snacks,15.00,12.00,63,Percentage Discount,25.0,95,20.00
+2026-11-11,CHP505,Masala Chips 100g,Snacks,15.00,12.00,61,Percentage Discount,25.0,92,20.00
+2026-11-12,CHP505,Masala Chips 100g,Snacks,20.00,12.00,32,None,0.0,89,20.00
+2026-11-13,CHP505,Masala Chips 100g,Snacks,20.00,12.00,33,None,0.0,86,20.00
+2026-11-14,CHP505,Masala Chips 100g,Snacks,20.00,12.00,37,None,0.0,83,20.00
+2026-11-15,CHP505,Masala Chips 100g,Snacks,17.00,12.00,58,None,15.0,110,20.00
+2026-11-16,CHP505,Masala Chips 100g,Snacks,17.00,12.00,42,None,15.0,107,20.00
+2026-11-17,CHP505,Masala Chips 100g,Snacks,17.00,12.00,35,None,15.0,104,20.00
+2026-11-18,CHP505,Masala Chips 100g,Snacks,17.00,12.00,37,None,15.0,101,20.00
+2026-11-19,CHP505,Masala Chips 100g,Snacks,17.00,12.00,41,None,15.0,98,20.00
+2026-11-20,CHP505,Masala Chips 100g,Snacks,17.00,12.00,40,None,15.0,95,20.00
+2026-11-21,CHP505,Masala Chips 100g,Snacks,17.00,12.00,50,None,15.0,92,20.00
+2026-11-22,CHP505,Masala Chips 100g,Snacks,17.00,12.00,54,None,15.0,89,20.00
+2026-11-23,CHP505,Masala Chips 100g,Snacks,17.00,12.00,47,None,15.0,86,20.00
+2026-11-24,CHP505,Masala Chips 100g,Snacks,15.00,12.00,64,Percentage Discount,25.0,83,20.00
+2026-11-25,CHP505,Masala Chips 100g,Snacks,15.00,12.00,65,Percentage Discount,25.0,110,20.00
+2026-11-26,CHP505,Masala Chips 100g,Snacks,15.00,12.00,66,Percentage Discount,25.0,107,20.00
+2026-11-27,CHP505,Masala Chips 100g,Snacks,15.00,12.00,62,Percentage Discount,25.0,104,20.00
+2026-11-28,CHP505,Masala Chips 100g,Snacks,15.00,12.00,90,Percentage Discount,25.0,101,20.00
+2026-11-29,CHP505,Masala Chips 100g,Snacks,15.00,12.00,90,Percentage Discount,25.0,98,20.00
+2026-11-30,CHP505,Masala Chips 100g,Snacks,15.00,12.00,70,Percentage Discount,25.0,95,20.00
+2026-12-01,CHP505,Masala Chips 100g,Snacks,15.00,12.00,68,Percentage Discount,25.0,92,20.00
+2026-12-02,CHP505,Masala Chips 100g,Snacks,15.00,12.00,73,Percentage Discount,25.0,89,20.00
+2026-12-03,CHP505,Masala Chips 100g,Snacks,15.00,12.00,74,Percentage Discount,25.0,86,20.00
+2026-12-04,CHP505,Masala Chips 100g,Snacks,15.00,12.00,67,Percentage Discount,25.0,83,20.00
+2026-08-27,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,90,210.00
+2026-08-28,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,87,210.00
+2026-08-29,COF707,Instant Coffee 100g,Beverages,210.00,145.00,20,None,0.0,84,210.00
+2026-08-30,COF707,Instant Coffee 100g,Beverages,210.00,145.00,18,None,0.0,81,210.00
+2026-08-31,COF707,Instant Coffee 100g,Beverages,210.00,145.00,12,None,0.0,78,210.00
+2026-09-01,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,75,210.00
+2026-09-02,COF707,Instant Coffee 100g,Beverages,168.00,145.00,24,Percentage Discount,20.0,72,210.00
+2026-09-03,COF707,Instant Coffee 100g,Beverages,210.00,145.00,13,None,0.0,69,210.00
+2026-09-04,COF707,Instant Coffee 100g,Beverages,210.00,145.00,19,None,0.0,66,210.00
+2026-09-05,COF707,Instant Coffee 100g,Beverages,210.00,145.00,21,None,0.0,63,210.00
+2026-09-06,COF707,Instant Coffee 100g,Beverages,210.00,145.00,17,None,0.0,90,210.00
+2026-09-07,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,87,210.00
+2026-09-08,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,84,210.00
+2026-09-09,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,81,210.00
+2026-09-10,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,78,210.00
+2026-09-11,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,75,210.00
+2026-09-12,COF707,Instant Coffee 100g,Beverages,210.00,145.00,16,None,0.0,72,210.00
+2026-09-13,COF707,Instant Coffee 100g,Beverages,210.00,145.00,16,None,0.0,69,210.00
+2026-09-14,COF707,Instant Coffee 100g,Beverages,210.00,145.00,13,None,0.0,66,210.00
+2026-09-15,COF707,Instant Coffee 100g,Beverages,168.00,145.00,21,Percentage Discount,20.0,63,210.00
+2026-09-16,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,90,210.00
+2026-09-17,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,87,210.00
+2026-09-18,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,84,210.00
+2026-09-19,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,81,210.00
+2026-09-20,COF707,Instant Coffee 100g,Beverages,168.00,145.00,25,Percentage Discount,20.0,78,210.00
+2026-09-21,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,75,210.00
+2026-09-22,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,72,210.00
+2026-09-23,COF707,Instant Coffee 100g,Beverages,168.00,145.00,21,Percentage Discount,20.0,69,210.00
+2026-09-24,COF707,Instant Coffee 100g,Beverages,168.00,145.00,18,Percentage Discount,20.0,66,210.00
+2026-09-25,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,63,210.00
+2026-09-26,COF707,Instant Coffee 100g,Beverages,168.00,145.00,29,Percentage Discount,20.0,90,210.00
+2026-09-27,COF707,Instant Coffee 100g,Beverages,168.00,145.00,27,Percentage Discount,20.0,87,210.00
+2026-09-28,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,84,210.00
+2026-09-29,COF707,Instant Coffee 100g,Beverages,168.00,145.00,22,Percentage Discount,20.0,81,210.00
+2026-09-30,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,78,210.00
+2026-10-01,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,75,210.00
+2026-10-02,COF707,Instant Coffee 100g,Beverages,168.00,145.00,26,Percentage Discount,20.0,72,210.00
+2026-10-03,COF707,Instant Coffee 100g,Beverages,168.00,145.00,33,Percentage Discount,20.0,69,210.00
+2026-10-04,COF707,Instant Coffee 100g,Beverages,168.00,145.00,33,Percentage Discount,20.0,66,210.00
+2026-10-05,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,63,210.00
+2026-10-06,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,90,210.00
+2026-10-07,COF707,Instant Coffee 100g,Beverages,195.00,145.00,13,None,7.1,87,210.00
+2026-10-08,COF707,Instant Coffee 100g,Beverages,195.00,145.00,13,None,7.1,84,210.00
+2026-10-09,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,81,210.00
+2026-10-10,COF707,Instant Coffee 100g,Beverages,195.00,145.00,18,None,7.1,78,210.00
+2026-10-11,COF707,Instant Coffee 100g,Beverages,195.00,145.00,19,None,7.1,75,210.00
+2026-10-12,COF707,Instant Coffee 100g,Beverages,195.00,145.00,15,None,7.1,72,210.00
+2026-10-13,COF707,Instant Coffee 100g,Beverages,168.00,145.00,18,Percentage Discount,20.0,69,210.00
+2026-10-14,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,66,210.00
+2026-10-15,COF707,Instant Coffee 100g,Beverages,195.00,145.00,15,None,7.1,63,210.00
+2026-10-16,COF707,Instant Coffee 100g,Beverages,195.00,145.00,13,None,7.1,90,210.00
+2026-10-17,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,87,210.00
+2026-10-18,COF707,Instant Coffee 100g,Beverages,195.00,145.00,18,None,7.1,84,210.00
+2026-10-19,COF707,Instant Coffee 100g,Beverages,195.00,145.00,12,None,7.1,81,210.00
+2026-10-20,COF707,Instant Coffee 100g,Beverages,195.00,145.00,10,None,7.1,78,210.00
+2026-10-21,COF707,Instant Coffee 100g,Beverages,195.00,145.00,14,None,7.1,75,210.00
+2026-10-22,COF707,Instant Coffee 100g,Beverages,195.00,145.00,14,None,7.1,72,210.00
+2026-10-23,COF707,Instant Coffee 100g,Beverages,195.00,145.00,14,None,7.1,69,210.00
+2026-10-24,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,66,210.00
+2026-10-25,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,63,210.00
+2026-10-26,COF707,Instant Coffee 100g,Beverages,195.00,145.00,12,None,7.1,90,210.00
+2026-10-27,COF707,Instant Coffee 100g,Beverages,168.00,145.00,21,Percentage Discount,20.0,87,210.00
+2026-10-28,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,84,210.00
+2026-10-29,COF707,Instant Coffee 100g,Beverages,195.00,145.00,14,None,7.1,81,210.00
+2026-10-30,COF707,Instant Coffee 100g,Beverages,195.00,145.00,16,None,7.1,78,210.00
+2026-10-31,COF707,Instant Coffee 100g,Beverages,195.00,145.00,20,None,7.1,75,210.00
+2026-11-01,COF707,Instant Coffee 100g,Beverages,195.00,145.00,23,None,7.1,72,210.00
+2026-11-02,COF707,Instant Coffee 100g,Beverages,195.00,145.00,19,None,7.1,69,210.00
+2026-11-03,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,66,210.00
+2026-11-04,COF707,Instant Coffee 100g,Beverages,195.00,145.00,17,None,7.1,63,210.00
+2026-11-05,COF707,Instant Coffee 100g,Beverages,168.00,145.00,21,Percentage Discount,20.0,90,210.00
+2026-11-06,COF707,Instant Coffee 100g,Beverages,168.00,145.00,25,Percentage Discount,20.0,87,210.00
+2026-11-07,COF707,Instant Coffee 100g,Beverages,168.00,145.00,29,Percentage Discount,20.0,84,210.00
+2026-11-08,COF707,Instant Coffee 100g,Beverages,168.00,145.00,31,Percentage Discount,20.0,81,210.00
+2026-11-09,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,78,210.00
+2026-11-10,COF707,Instant Coffee 100g,Beverages,168.00,145.00,24,Percentage Discount,20.0,75,210.00
+2026-11-11,COF707,Instant Coffee 100g,Beverages,168.00,145.00,19,Percentage Discount,20.0,72,210.00
+2026-11-12,COF707,Instant Coffee 100g,Beverages,168.00,145.00,22,Percentage Discount,20.0,69,210.00
+2026-11-13,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,66,210.00
+2026-11-14,COF707,Instant Coffee 100g,Beverages,168.00,145.00,24,Percentage Discount,20.0,63,210.00
+2026-11-15,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,90,210.00
+2026-11-16,COF707,Instant Coffee 100g,Beverages,168.00,145.00,19,Percentage Discount,20.0,87,210.00
+2026-11-17,COF707,Instant Coffee 100g,Beverages,168.00,145.00,14,Percentage Discount,20.0,84,210.00
+2026-11-18,COF707,Instant Coffee 100g,Beverages,168.00,145.00,19,Percentage Discount,20.0,81,210.00
+2026-11-19,COF707,Instant Coffee 100g,Beverages,168.00,145.00,19,Percentage Discount,20.0,78,210.00
+2026-11-20,COF707,Instant Coffee 100g,Beverages,168.00,145.00,17,Percentage Discount,20.0,75,210.00
+2026-11-21,COF707,Instant Coffee 100g,Beverages,168.00,145.00,25,Percentage Discount,20.0,72,210.00
+2026-11-22,COF707,Instant Coffee 100g,Beverages,168.00,145.00,24,Percentage Discount,20.0,69,210.00
+2026-11-23,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,66,210.00
+2026-11-24,COF707,Instant Coffee 100g,Beverages,168.00,145.00,20,Percentage Discount,20.0,63,210.00
+2026-11-25,COF707,Instant Coffee 100g,Beverages,168.00,145.00,23,Percentage Discount,20.0,90,210.00
+2026-11-26,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,87,210.00
+2026-11-27,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,84,210.00
+2026-11-28,COF707,Instant Coffee 100g,Beverages,210.00,145.00,22,None,0.0,81,210.00
+2026-11-29,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,78,210.00
+2026-11-30,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,75,210.00
+2026-12-01,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,72,210.00
+2026-12-02,COF707,Instant Coffee 100g,Beverages,210.00,145.00,17,None,0.0,69,210.00
+2026-12-03,COF707,Instant Coffee 100g,Beverages,210.00,145.00,14,None,0.0,66,210.00
+2026-12-04,COF707,Instant Coffee 100g,Beverages,210.00,145.00,15,None,0.0,63,210.00

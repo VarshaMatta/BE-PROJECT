@@ -29,10 +29,15 @@ export const ColumnMapping = () => {
   const priceWiseFields = [
     { key: 'product_id', label: 'Product ID (Required)', required: true },
     { key: 'date', label: 'Date (Required)', required: true },
-    { key: 'quantity_sold', label: 'Quantity Sold (Required)', required: true },
+    { key: 'quantity_sold', label: 'Quantity Sold / Units (Required)', required: true },
     { key: 'selling_price', label: 'Selling Price (Required)', required: true },
-    { key: 'promotion', label: 'Promotion (Optional)', required: false },
+    { key: 'product_name', label: 'Product Name (Optional)', required: false },
     { key: 'category', label: 'Category (Optional)', required: false },
+    { key: 'promotion', label: 'Promotion Type (Optional)', required: false },
+    { key: 'discount_pct', label: 'Discount Percentage (Optional)', required: false },
+    { key: 'inventory', label: 'Available Inventory (Optional)', required: false },
+    { key: 'cost_price', label: 'Cost Price (Optional)', required: false },
+    { key: 'mrp', label: 'MRP (Optional)', required: false },
     { key: 'ignore', label: '-- Ignore Column --', required: false },
   ];
 

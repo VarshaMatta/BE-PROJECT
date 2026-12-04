@@ -12,6 +12,7 @@ class ProductConstraint(Base):
     mrp = Column(Float, nullable=False)
     max_discount_pct = Column(Float, default=0.0)
     min_margin_pct = Column(Float, default=0.0)
+    max_price_change_pct = Column(Float, nullable=True, default=20.0)
     available_stock = Column(Integer, default=0)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 

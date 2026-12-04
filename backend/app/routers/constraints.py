@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.user import User
@@ -29,13 +29,16 @@ def get_product_constraints(
 ):
     product = check_shop_product_access(shop_id, product_id, current_user, db)
     constraint = db.query(ProductConstraint).filter(ProductConstraint.product_id == product_id).first()
+    curr_price = product.current_price if product.current_price and product.current_price > 0 else None
     if not constraint:
-        curr_price = product.current_price if product.current_price > 0 else 50.0
+        base_p = curr_price or 50.0
         return ConstraintInput(
-            cost_price=round(curr_price * 0.75, 2),
-            mrp=round(curr_price * 1.15, 2),
+            cost_price=round(base_p * 0.75, 2),
+            mrp=round(base_p * 1.15, 2),
             max_discount_pct=15.0,
             min_margin_pct=10.0,
+            max_price_change_pct=20.0,
+            current_price=curr_price,
             available_stock=100
         )
     return ConstraintInput(
@@ -43,6 +46,8 @@ def get_product_constraints(
         mrp=constraint.mrp,
         max_discount_pct=constraint.max_discount_pct,
         min_margin_pct=constraint.min_margin_pct,
+        max_price_change_pct=constraint.max_price_change_pct if constraint.max_price_change_pct is not None else 20.0,
+        current_price=curr_price,
         available_stock=constraint.available_stock
     )
 
@@ -54,9 +59,11 @@ def evaluate_constraints(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    check_shop_product_access(shop_id, product_id, current_user, db)
-    res = ConstraintEngine.evaluate(constraint_in)
-    return res
+    product = check_shop_product_access(shop_id, product_id, current_user, db)
+    # Inject product.current_price if not explicitly supplied when max_price_change_pct is provided
+    if constraint_in.current_price is None and product.current_price and product.current_price > 0:
+        constraint_in.current_price = product.current_price
+    return ConstraintEngine.evaluate(constraint_in)
 
 @router.post("/save")
 def save_product_constraints(
@@ -67,16 +74,18 @@ def save_product_constraints(
     db: Session = Depends(get_db)
 ):
     product = check_shop_product_access(shop_id, product_id, current_user, db)
-    
-    # Run evaluation first to ensure validity
+    if constraint_in.current_price is None and product.current_price and product.current_price > 0:
+        constraint_in.current_price = product.current_price
+
     eval_res = ConstraintEngine.evaluate(constraint_in)
-    
+
     existing = db.query(ProductConstraint).filter(ProductConstraint.product_id == product_id).first()
     if existing:
         existing.cost_price = constraint_in.cost_price
         existing.mrp = constraint_in.mrp
         existing.max_discount_pct = constraint_in.max_discount_pct
         existing.min_margin_pct = constraint_in.min_margin_pct
+        existing.max_price_change_pct = constraint_in.max_price_change_pct
         existing.available_stock = constraint_in.available_stock
     else:
         new_c = ProductConstraint(
@@ -85,10 +94,11 @@ def save_product_constraints(
             mrp=constraint_in.mrp,
             max_discount_pct=constraint_in.max_discount_pct,
             min_margin_pct=constraint_in.min_margin_pct,
+            max_price_change_pct=constraint_in.max_price_change_pct,
             available_stock=constraint_in.available_stock
         )
         db.add(new_c)
-    
+
     db.commit()
     return {
         "message": "Constraints saved successfully.",

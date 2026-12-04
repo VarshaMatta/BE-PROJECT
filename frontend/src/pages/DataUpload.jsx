@@ -70,17 +70,17 @@ export const DataUpload = () => {
   };
 
   const downloadSampleTemplate = () => {
-    const csvContent = "data:text/csv;charset=utf-8," 
-      + "Item_Code,Sale_Date,Units,Rate,Promo,Category\n"
-      + "MLK101,2024-01-01,12,64.0,None,Dairy\n"
-      + "MLK101,2024-01-02,15,64.0,None,Dairy\n"
-      + "MLK101,2024-01-03,10,68.0,None,Dairy\n"
-      + "BRD202,2024-01-01,25,35.0,Discount,Bakery\n"
-      + "BIS303,2024-01-01,40,20.0,None,Snacks\n";
+    const csvContent = "data:text/csv;charset=utf-8,"
+      + "Date,Product_ID,Product_Name,Category,Selling_Price,Cost_Price,Units_Sold,Promotion_Type,Discount_Percentage,Inventory,MRP\n"
+      + "2026-01-01,MLK101,Amul Milk 1L,Dairy,64.00,52.00,24,None,0.0,120,68.00\n"
+      + "2026-01-02,MLK101,Amul Milk 1L,Dairy,60.00,52.00,32,Percentage Discount,11.8,115,68.00\n"
+      + "2026-01-03,MLK101,Amul Milk 1L,Dairy,68.00,52.00,19,None,0.0,110,68.00\n"
+      + "2026-01-01,BRD202,Whole Wheat Bread,Bakery,35.00,25.00,30,Percentage Discount,12.5,95,40.00\n"
+      + "2026-01-01,BIS303,Butter Biscuits 200g,Snacks,20.00,14.00,48,Percentage Discount,20.0,180,25.00\n";
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "pricewise_sample_sales.csv");
+    link.setAttribute("download", "pricewise_retail_template.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

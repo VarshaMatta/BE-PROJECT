@@ -5,6 +5,7 @@ from app.models.product import Product
 from app.models.sales import SalesRecord
 from app.models.constraint import ProductConstraint
 from app.models.recommendation import RecommendationScenario
+from app.models.ml_model import TrainedModelRecord
 
 __all__ = [
     "User",
@@ -14,4 +15,5 @@ __all__ = [
     "SalesRecord",
     "ProductConstraint",
     "RecommendationScenario",
+    "TrainedModelRecord",
 ]

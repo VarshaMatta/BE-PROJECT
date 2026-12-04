@@ -13,6 +13,8 @@ import { ColumnMapping } from './pages/ColumnMapping';
 import { ValidationResult } from './pages/ValidationResult';
 import { ProductsList } from './pages/ProductsList';
 import { ProductAnalysis } from './pages/ProductAnalysis';
+import { DemandForecasting } from './pages/DemandForecasting';
+import { PriceResponse } from './pages/PriceResponse';
 import { SetConstraints } from './pages/SetConstraints';
 import { Recommendations } from './pages/Recommendations';
 
@@ -50,7 +52,7 @@ export default function App() {
             <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
             <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
 
-            {/* Protected Routes */}
+            {/* Stage I — Modules 1 to 5 */}
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/shops" element={<ProtectedRoute><Shops /></ProtectedRoute>} />
             <Route path="/upload" element={<ProtectedRoute><DataUpload /></ProtectedRoute>} />
@@ -58,12 +60,11 @@ export default function App() {
             <Route path="/upload/validation" element={<ProtectedRoute><ValidationResult /></ProtectedRoute>} />
             <Route path="/products" element={<ProtectedRoute><ProductsList /></ProtectedRoute>} />
             <Route path="/products/:productId" element={<ProtectedRoute><ProductAnalysis /></ProtectedRoute>} />
+            <Route path="/forecasting" element={<ProtectedRoute><DemandForecasting /></ProtectedRoute>} />
+            <Route path="/price-response" element={<ProtectedRoute><PriceResponse /></ProtectedRoute>} />
+            <Route path="/constraints" element={<ProtectedRoute><SetConstraints /></ProtectedRoute>} />
             <Route path="/products/:productId/constraints" element={<ProtectedRoute><SetConstraints /></ProtectedRoute>} />
             <Route path="/recommendations" element={<ProtectedRoute><Recommendations /></ProtectedRoute>} />
-
-            {/* History & Settings placeholder routes */}
-            <Route path="/history" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path="/settings" element={<ProtectedRoute><Shops /></ProtectedRoute>} />
 
             {/* Default Catch-all */}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
