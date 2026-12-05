@@ -39,7 +39,7 @@ PriceWise is an AI-based decision-support system designed for small and medium-s
 cd backend
 
 # Create Python virtual environment (if not already created)
-python3 -m venv venv
+py -3.12 -m venv venv
 
 # Activate virtual environment
 source venv/bin/activate       # macOS / Linux
