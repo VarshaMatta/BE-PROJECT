@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, AlertTriangle, Check, X } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
+import { ProductSearchSelect } from '../components/common/ProductSearchSelect';
 import API from '../services/api';
 
 export const SetConstraints = () => {
@@ -9,7 +10,6 @@ export const SetConstraints = () => {
   const { activeShop } = useShop();
   const navigate = useNavigate();
 
-  const [products, setProducts] = useState([]);
   const [selectedPid, setSelectedPid] = useState(paramProductId || '');
   const [productName, setProductName] = useState('Product');
   const [currentPrice, setCurrentPrice] = useState(64);
@@ -25,11 +25,9 @@ export const SetConstraints = () => {
   const [savedNotice, setSavedNotice] = useState('');
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (activeShop) {
-      loadProducts();
-    }
-  }, [activeShop]);
+  const handleProductChange = useCallback((pid) => {
+    setSelectedPid(pid);
+  }, []);
 
   useEffect(() => {
     if (paramProductId) {
@@ -42,18 +40,6 @@ export const SetConstraints = () => {
       loadInitialConstraints(selectedPid);
     }
   }, [activeShop, selectedPid]);
-
-  const loadProducts = async () => {
-    try {
-      const res = await API.get(`/shops/${activeShop.shop_id}/products`);
-      setProducts(res.data);
-      if (!paramProductId && !selectedPid && res.data.length > 0) {
-        setSelectedPid(String(res.data[0].product_id));
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const loadInitialConstraints = async (pid) => {
     setSavedNotice('');
@@ -144,24 +130,20 @@ export const SetConstraints = () => {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Set Your Pricing Rules</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Check Price Rules</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Set your costs, profit limits, and stock for <span className="text-purple-400 font-semibold">{productName}</span> (Current Price: ₹{Number(currentPrice).toFixed(2)})
+            Set your purchase cost, profit requirement, and available stock for{' '}
+            <span className="text-purple-400 font-semibold">{productName}</span> (Current Price: ₹{Number(currentPrice).toFixed(2)}).
           </p>
         </div>
 
-        {!paramProductId && products.length > 0 && (
-          <select
+        {!paramProductId && (
+          <ProductSearchSelect
+            shopId={activeShop?.shop_id}
             value={selectedPid}
-            onChange={(e) => setSelectedPid(e.target.value)}
-            className="bg-[#121726] border border-slate-700 text-xs font-semibold text-slate-200 rounded-xl px-4 py-2.5 focus:outline-none"
-          >
-            {products.map((p) => (
-              <option key={p.product_id} value={p.product_id} className="bg-slate-900">
-                {p.product_name} (₹{p.current_price.toFixed(2)})
-              </option>
-            ))}
-          </select>
+            onChange={handleProductChange}
+            placeholder="Search or select product..."
+          />
         )}
       </div>
 
@@ -175,10 +157,10 @@ export const SetConstraints = () => {
         <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center justify-between">
           <span>{savedNotice}</span>
           <button
-            onClick={() => navigate(`/price-response?product_id=${selectedPid}`)}
+            onClick={() => navigate(`/recommendations?product_id=${selectedPid}`)}
             className="underline text-emerald-200 hover:text-white"
           >
-            Check Price & Offer Impact →
+            See Suggested Prices →
           </button>
         </div>
       )}
@@ -223,7 +205,7 @@ export const SetConstraints = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Min Profit Margin (%)</label>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Minimum Profit Requirement (%)</label>
               <input
                 type="number"
                 step="0.1"
@@ -236,7 +218,7 @@ export const SetConstraints = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Max Price Jump Allowed (±%)</label>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Max Price Change Allowed (±%)</label>
               <input
                 type="number"
                 step="0.5"
@@ -247,7 +229,7 @@ export const SetConstraints = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Stock on Hand (Units)</label>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Available Stock (Units)</label>
               <input
                 type="number"
                 value={availableStock}
@@ -263,7 +245,7 @@ export const SetConstraints = () => {
               onClick={() => evaluate()}
               className="flex-1 py-3 px-4 rounded-xl bg-[#181E30] border border-slate-700 text-slate-200 font-semibold text-xs hover:bg-slate-800 transition"
             >
-              Check Safe Price Range
+              Check Price Rules
             </button>
             <button
               type="button"
@@ -271,7 +253,7 @@ export const SetConstraints = () => {
               disabled={saving || (evaluation && !evaluation.is_valid)}
               className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs shadow-lg shadow-purple-600/30 hover:from-purple-500 hover:to-indigo-500 transition disabled:opacity-50"
             >
-              {saving ? 'Saving...' : 'Save Pricing Rules'}
+              {saving ? 'Saving...' : 'Save Price Rules'}
             </button>
           </div>
         </div>
@@ -279,7 +261,15 @@ export const SetConstraints = () => {
         {/* Right Output Evaluation Card */}
         <div className="bg-[#121726] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            {evaluation?.is_valid ? (
+            {!evaluation ? (
+              <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center bg-[#181E30]/50 rounded-2xl border border-slate-800 p-6 space-y-2">
+                <CheckCircle2 className="w-8 h-8 text-purple-400" />
+                <h4 className="text-sm font-bold text-white">Ready to Check Price Rules</h4>
+                <p className="text-xs text-slate-400 max-w-xs">
+                  Select a product and click <strong>Check Price Rules</strong> to calculate your safe selling price range.
+                </p>
+              </div>
+            ) : evaluation.is_valid ? (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                   <CheckCircle2 className="w-6 h-6 flex-shrink-0" />

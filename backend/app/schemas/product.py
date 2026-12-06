@@ -10,6 +10,9 @@ class ProductOut(BaseModel):
     category: str
     data_sufficiency_status: str
     current_price: float
+    available_stock: Optional[int] = 0
+    cost_price: Optional[float] = None
+    estimated_unit_profit: Optional[float] = 0.0
     record_count: Optional[int] = 0
     price_point_count: Optional[int] = 0
     total_units_sold: Optional[int] = 0
@@ -18,6 +21,35 @@ class ProductOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class PaginatedProductsResponse(BaseModel):
+    items: List[ProductOut]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+    status_counts: dict
+    categories: List[str]
+
+
+class SalesRecordOut(BaseModel):
+    record_id: int
+    sale_date: date
+    selling_price: float
+    quantity_sold: int
+    promotion: str
+    discount_pct: float
+    inventory: Optional[int] = None
+    total_amount: float
+
+
+class PaginatedSalesRecordsResponse(BaseModel):
+    items: List[SalesRecordOut]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
 
 class ProductDetailResponse(BaseModel):
     product_id: int

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle2, AlertTriangle, Calendar, Package, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
+import { clearProductSearchCache } from '../components/common/ProductSearchSelect';
 import API from '../services/api';
 
 export const ValidationResult = () => {
@@ -41,6 +42,7 @@ export const ValidationResult = () => {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
 
+      clearProductSearchCache();
       await refreshShops();
       navigate('/products');
     } catch (err) {
@@ -69,8 +71,8 @@ export const ValidationResult = () => {
           <CheckCircle2 className="w-7 h-7 text-emerald-400" />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-emerald-300">CSV Validated Successfully</h2>
-          <p className="text-xs text-emerald-400/90 mt-0.5">Your file is ready to be cleaned and processed.</p>
+          <h2 className="text-lg font-bold text-emerald-300">Sales File Checked Successfully</h2>
+          <p className="text-xs text-emerald-400/90 mt-0.5">Ready for preparing your sales data.</p>
         </div>
       </div>
 
@@ -161,7 +163,7 @@ export const ValidationResult = () => {
           disabled={loading}
           className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-purple-600/30 hover:from-purple-500 hover:to-indigo-500 transition"
         >
-          <span>{loading ? 'Cleaning Data...' : 'Clean & Continue'}</span>
+          <span>{loading ? 'Preparing Your Sales Data...' : 'Prepare Sales Data & Save'}</span>
           <Sparkles className="w-4 h-4" />
         </button>
       </div>

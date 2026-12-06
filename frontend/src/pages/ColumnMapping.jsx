@@ -35,9 +35,9 @@ export const ColumnMapping = () => {
     { key: 'category', label: 'Category (Optional)', required: false },
     { key: 'promotion', label: 'Promotion Type (Optional)', required: false },
     { key: 'discount_pct', label: 'Discount Percentage (Optional)', required: false },
-    { key: 'inventory', label: 'Available Inventory (Optional)', required: false },
-    { key: 'cost_price', label: 'Cost Price (Optional)', required: false },
-    { key: 'mrp', label: 'MRP (Optional)', required: false },
+    { key: 'inventory', label: 'Available Stock (Optional)', required: false },
+    { key: 'cost_price', label: 'Purchase Cost (Optional)', required: false },
+    { key: 'mrp', label: 'Printed MRP (Optional)', required: false },
     { key: 'ignore', label: '-- Ignore Column --', required: false },
   ];
 
@@ -99,8 +99,8 @@ export const ColumnMapping = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Map Your Columns</h1>
-        <p className="text-sm text-slate-400 mt-1">Tell PriceWise what each column in your CSV represents.</p>
+        <h1 className="text-2xl font-bold text-white tracking-tight">Match Your File Columns</h1>
+        <p className="text-sm text-slate-400 mt-1">Match each column in your uploaded CSV file so we can prepare your past sales cleanly.</p>
       </div>
 
       {error && (

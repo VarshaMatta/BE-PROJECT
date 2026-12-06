@@ -12,3 +12,8 @@ __pycache__/
 # Build outputs
 frontend/dist/
 frontend/build/
+
+# Notebooks & local ML prototypes
+ml_prototype/
+.ipynb_checkpoints/
+.pytest_cache/

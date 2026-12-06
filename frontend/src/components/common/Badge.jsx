@@ -1,11 +1,11 @@
 import React from 'react';
 
 const FRIENDLY_STATUS_LABELS = {
-  'ML READY': 'Forecast Ready',
-  'LIMITED DATA': 'Needs More History',
-  'COLD START': 'New Product (No Data)',
-  'VALID': 'Good Variety',
-  'WARNING': 'Low Price Variety',
+  'ML READY': 'Ready for Predictions',
+  'LIMITED DATA': 'Limited Past Sales',
+  'COLD START': 'Not Enough Sales History',
+  'VALID': 'Good Price Variety',
+  'WARNING': 'Needs More Prices',
 };
 
 export const StatusBadge = ({ status }) => {

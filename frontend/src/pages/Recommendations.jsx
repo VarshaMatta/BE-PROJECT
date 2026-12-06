@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
@@ -26,12 +26,20 @@ import {
 } from 'recharts';
 import { useShop } from '../context/ShopContext';
 import { StatusBadge } from '../components/common/Badge';
+import { ProductSearchSelect, clearProductSearchCache } from '../components/common/ProductSearchSelect';
+import { Pagination, SortableHeader } from '../components/common/Pagination';
 import API from '../services/api';
 
 const formatDelta = (val, prefix = '₹', suffix = '') => {
   if (val === null || val === undefined || Number.isNaN(val)) return '—';
   const sign = val > 0 ? '+' : val < 0 ? '-' : '';
   return `${sign}${prefix}${Math.abs(val).toFixed(prefix ? 2 : 1)}${suffix}`;
+};
+
+const MODEL_LABELS = {
+  'Random Forest': 'Smart Sales Pattern',
+  'XGBoost': 'Detailed Trend Pattern',
+  'Statistical Fallback': 'Simple Average Backup',
 };
 
 const ApprovalBadge = ({ status }) => {
@@ -63,7 +71,7 @@ const ApprovalBadge = ({ status }) => {
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">
       <Clock className="w-3 h-3" />
-      Pending Review
+      Waiting Review
     </span>
   );
 };
@@ -74,50 +82,68 @@ export const Recommendations = () => {
   const navigate = useNavigate();
 
   const productIdParam = searchParams.get('product_id');
-  const [products, setProducts] = useState([]);
   const [selectedProductId, setSelectedProductId] = useState(productIdParam || '');
   const [recommendations, setRecommendations] = useState(null);
-  const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
   const [actionBusyId, setActionBusyId] = useState(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [modelType, setModelType] = useState('auto');
-  const [showRejected, setShowRejected] = useState(false);
   const [chartMetric, setChartMetric] = useState('financials');
   const [selectedRank, setSelectedRank] = useState(1);
   const [confirmApplyScenario, setConfirmApplyScenario] = useState(null);
 
-  useEffect(() => {
-    if (activeShop) {
-      loadProductsList();
-    }
-  }, [activeShop]);
+  // Blocked scenarios pagination state
+  const [showRejected, setShowRejected] = useState(false);
+  const [rejectedPage, setRejectedPage] = useState(1);
+  const [rejectedPageSize, setRejectedPageSize] = useState(10);
+
+  // Server-side paginated retailer decision history state
+  const [historyItems, setHistoryItems] = useState([]);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyPageSize, setHistoryPageSize] = useState(10);
+  const [historyTotalPages, setHistoryTotalPages] = useState(1);
+  const [historyStatusFilter, setHistoryStatusFilter] = useState('REVIEWED');
+  const [historySortBy, setHistorySortBy] = useState('updated_at');
+  const [historySortDir, setHistorySortDir] = useState('desc');
+
+  const handleProductChange = useCallback((pid) => {
+    setSelectedProductId(pid);
+    setHistoryPage(1);
+    setRejectedPage(1);
+  }, []);
 
   useEffect(() => {
     if (activeShop && selectedProductId) {
       generateRecommendations(selectedProductId, modelType);
-      loadHistory(selectedProductId);
     }
   }, [activeShop, selectedProductId, modelType]);
 
-  const loadProductsList = async () => {
-    try {
-      const res = await API.get(`/shops/${activeShop.shop_id}/products`);
-      setProducts(res.data);
-      if (!selectedProductId && res.data.length > 0) {
-        const mlReady = res.data.find((p) => p.data_sufficiency_status === 'ML READY');
-        setSelectedProductId(String((mlReady || res.data[0]).product_id));
-      }
-    } catch (err) {
-      console.error('Failed to load products list:', err);
+  useEffect(() => {
+    if (activeShop && selectedProductId) {
+      loadPaginatedHistory(selectedProductId, historyPage, historyPageSize, historyStatusFilter, historySortBy, historySortDir);
     }
-  };
+  }, [activeShop, selectedProductId, historyPage, historyPageSize, historyStatusFilter, historySortBy, historySortDir]);
 
-  const loadHistory = async (pid) => {
+  const loadPaginatedHistory = async (pid, p, pSize, sf, sb, sd) => {
+    if (!activeShop || !pid) return;
     try {
-      const res = await API.get(`/shops/${activeShop.shop_id}/products/${pid}/recommendations/history`);
-      setHistory(res.data || []);
+      const res = await API.get(
+        `/shops/${activeShop.shop_id}/products/${pid}/recommendations/history/paginated`,
+        {
+          params: {
+            page: p,
+            page_size: pSize,
+            status_filter: sf,
+            sort_by: sb,
+            sort_dir: sd,
+          },
+        }
+      );
+      setHistoryItems(res.data.items || []);
+      setHistoryTotal(res.data.total || 0);
+      setHistoryTotalPages(res.data.total_pages || 1);
     } catch (err) {
       console.error('Failed to load decision history:', err);
     }
@@ -133,10 +159,11 @@ export const Recommendations = () => {
       );
       setRecommendations(res.data);
       setSelectedRank(1);
-      await loadHistory(pid);
+      setRejectedPage(1);
+      await loadPaginatedHistory(pid, historyPage, historyPageSize, historyStatusFilter, historySortBy, historySortDir);
     } catch (err) {
       setRecommendations(null);
-      setError(err.response?.data?.detail || 'Could not evaluate pricing scenarios for this product.');
+      setError(err.response?.data?.detail || 'Could not calculate suggested prices for this product.');
     } finally {
       setLoading(false);
     }
@@ -165,12 +192,13 @@ export const Recommendations = () => {
       });
       setNotice(
         decision === 'APPROVED'
-          ? `Rank #${scenario.rank} (₹${scenario.candidate_price.toFixed(2)}) marked as Approved. Current selling price remains ₹${recommendations.current_price.toFixed(2)} until you confirm apply.`
-          : `Rank #${scenario.rank} (₹${scenario.candidate_price.toFixed(2)}) marked as Rejected.`
+          ? `Option #${scenario.rank} (₹${scenario.candidate_price.toFixed(2)}) is marked Approved. Your current selling price stays ₹${recommendations.current_price.toFixed(2)} until you confirm applying it.`
+          : `Option #${scenario.rank} (₹${scenario.candidate_price.toFixed(2)}) was marked Rejected.`
       );
-      await loadHistory(selectedProductId);
+      setHistoryPage(1);
+      await loadPaginatedHistory(selectedProductId, 1, historyPageSize, historyStatusFilter, historySortBy, historySortDir);
     } catch (err) {
-      setError(err.response?.data?.detail || 'Failed to save recommendation decision.');
+      setError(err.response?.data?.detail || 'Could not save your choice.');
     } finally {
       setActionBusyId(null);
     }
@@ -188,6 +216,7 @@ export const Recommendations = () => {
         { confirm: true }
       );
       const updated = res.data.scenario;
+      clearProductSearchCache();
       setRecommendations((prev) => {
         if (!prev) return prev;
         const updateItem = (item) => (item && item.scenario_id === updated.scenario_id ? { ...item, ...updated } : item);
@@ -200,15 +229,26 @@ export const Recommendations = () => {
         };
       });
       setConfirmApplyScenario(null);
-      setNotice(res.data.message);
-      await Promise.all([loadProductsList(), loadHistory(selectedProductId)]);
+      setNotice(`Selling price updated to ₹${res.data.new_current_price.toFixed(2)}.`);
+      setHistoryPage(1);
+      await loadPaginatedHistory(selectedProductId, 1, historyPageSize, historyStatusFilter, historySortBy, historySortDir);
     } catch (err) {
       setConfirmApplyScenario(null);
-      setError(err.response?.data?.detail || 'Failed to apply approved price.');
+      setError(err.response?.data?.detail || 'Could not apply the approved price.');
     } finally {
       setActionBusyId(null);
     }
   };
+
+  const handleHistorySort = useCallback(
+    (colKey) => {
+      const nextDir = historySortBy === colKey && historySortDir === 'asc' ? 'desc' : 'asc';
+      setHistorySortBy(colKey);
+      setHistorySortDir(nextDir);
+      setHistoryPage(1);
+    },
+    [historySortBy, historySortDir]
+  );
 
   const recommended = recommendations?.recommended_scenario;
   const baseline = recommendations?.baseline_scenario;
@@ -217,24 +257,34 @@ export const Recommendations = () => {
     recommended ||
     null;
 
-  const chartData = (recommendations?.scenarios || [])
-    .slice()
-    .sort((a, b) => a.rank - b.rank)
-    .map((sc) => ({
-      label: sc.promotion_type === 'No Promotion'
-        ? `#${sc.rank} ₹${sc.candidate_price.toFixed(0)}`
-        : `#${sc.rank} ₹${sc.candidate_price.toFixed(0)} (-${sc.discount_pct}%)`,
-      profit: sc.estimated_profit,
-      revenue: sc.estimated_revenue,
-      units: sc.fulfilled_demand ?? sc.predicted_demand,
-    }));
+  const chartData = useMemo(
+    () =>
+      (recommendations?.scenarios || [])
+        .slice()
+        .sort((a, b) => a.rank - b.rank)
+        .map((sc) => ({
+          label: sc.promotion_type === 'No Promotion'
+            ? `#${sc.rank} ₹${sc.candidate_price.toFixed(0)}`
+            : `#${sc.rank} ₹${sc.candidate_price.toFixed(0)} (-${sc.discount_pct}%)`,
+          profit: sc.estimated_profit,
+          revenue: sc.estimated_revenue,
+          units: sc.fulfilled_demand ?? sc.predicted_demand,
+        })),
+    [recommendations]
+  );
+
+  const rejectedList = recommendations?.rejected_scenarios || [];
+  const rejectedTotalPages = Math.max(1, Math.ceil(rejectedList.length / rejectedPageSize));
+  const paginatedRejected = useMemo(() => {
+    const safeP = Math.min(rejectedPage, rejectedTotalPages);
+    const start = (safeP - 1) * rejectedPageSize;
+    return rejectedList.slice(start, start + rejectedPageSize);
+  }, [rejectedList, rejectedPage, rejectedPageSize, rejectedTotalPages]);
 
   const profitGainVsBaseline =
     recommended && baseline
       ? round2(recommended.estimated_profit - baseline.estimated_profit)
       : recommended?.profit_vs_current ?? null;
-
-  const reviewedHistory = history.filter((h) => h.approval_status !== 'PENDING');
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
@@ -243,36 +293,32 @@ export const Recommendations = () => {
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
             <Sparkles className="w-6 h-6 text-purple-400" />
-            <span>Price Recommendations & Comparison</span>
+            <span>Suggested Prices & Best Offers</span>
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Top 5 feasible scenarios ranked by 7-day expected gross profit. Approve and explicitly confirm before changing any price.
+            Find the best price and best offer for the highest profit earned while following your shop's price rules. We never change a price without your approval.
           </p>
         </div>
 
-        {/* Controls: Product, Method, Edit Rules */}
         <div className="flex flex-wrap items-center gap-3">
-          <select
+          <ProductSearchSelect
+            shopId={activeShop?.shop_id}
             value={selectedProductId}
-            onChange={(e) => setSelectedProductId(e.target.value)}
-            className="bg-[#121726] border border-slate-700 text-xs font-semibold text-slate-200 rounded-xl px-4 py-2.5 focus:outline-none cursor-pointer"
-          >
-            {products.map((p) => (
-              <option key={p.product_id} value={p.product_id} className="bg-slate-900 text-slate-200">
-                {p.product_name} (₹{p.current_price.toFixed(2)})
-              </option>
-            ))}
-          </select>
+            onChange={handleProductChange}
+            preferMlReady
+            placeholder="Search or select product..."
+          />
 
           <select
             value={modelType}
             onChange={(e) => setModelType(e.target.value)}
+            aria-label="Prediction method"
             className="bg-[#121726] border border-slate-700 text-xs font-semibold text-slate-200 rounded-xl px-4 py-2.5 focus:outline-none cursor-pointer"
           >
             <option value="auto">Auto-Pick Best Method</option>
-            <option value="Random Forest">Smart Pattern AI (Random Forest)</option>
-            <option value="XGBoost">Advanced Trend AI (XGBoost)</option>
-            <option value="Statistical Fallback">Statistical Baseline (Fallback)</option>
+            <option value="Random Forest">Smart Sales Pattern</option>
+            <option value="XGBoost">Detailed Trend Pattern</option>
+            <option value="Statistical Fallback">Simple Average Backup</option>
           </select>
 
           {selectedProductId && (
@@ -281,7 +327,7 @@ export const Recommendations = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#121726] border border-slate-700 text-slate-200 hover:border-purple-500 hover:text-white text-xs font-semibold transition"
             >
               <Sliders className="w-4 h-4 text-purple-400" />
-              <span>Edit Pricing Rules</span>
+              <span>Check Price Rules</span>
             </button>
           )}
         </div>
@@ -304,11 +350,11 @@ export const Recommendations = () => {
       {loading ? (
         <div className="text-center py-20 text-slate-400">
           <RefreshCw className="w-8 h-8 text-purple-400 animate-spin mx-auto mb-3" />
-          <p>Evaluating & ranking top 5 feasible scenarios...</p>
+          <p>Comparing prices and finding the top 5 most profitable options...</p>
         </div>
       ) : recommendations ? (
         <div className="space-y-6">
-          {/* Status Strip + Fallback Notice */}
+          {/* Status Strip */}
           <div className="bg-[#121726] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold text-white">{recommendations.product_name}</span>
@@ -316,11 +362,11 @@ export const Recommendations = () => {
                 <StatusBadge status={recommendations.data_sufficiency_status} />
               )}
               <span className="text-xs text-slate-400">
-                Current Price: <strong className="text-white">₹{recommendations.current_price.toFixed(2)}</strong> • Cost: ₹{recommendations.cost_price.toFixed(2)} • MRP: ₹{recommendations.mrp.toFixed(2)} • Stock: {recommendations.available_stock ?? '-'} units
+                Current Price: <strong className="text-white">₹{recommendations.current_price.toFixed(2)}</strong> • Purchase Cost: ₹{recommendations.cost_price.toFixed(2)} • MRP: ₹{recommendations.mrp.toFixed(2)} • Available Stock: {recommendations.available_stock ?? '-'} units
               </span>
             </div>
             <span className="text-xs text-purple-300 font-semibold">
-              Method: {recommendations.model_used}{recommendations.is_fallback ? ' (Fallback)' : ''}
+              Method: {MODEL_LABELS[recommendations.model_used] || recommendations.model_used}
             </span>
           </div>
 
@@ -328,18 +374,17 @@ export const Recommendations = () => {
             <div className="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-200 text-xs flex items-start gap-3">
               <Info className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-sky-300">Using Statistical Baseline Fallback</p>
+                <p className="font-bold text-sky-300">Using Simple Average Backup</p>
                 <p className="mt-0.5 text-sky-200/90">
-                  {recommendations.warnings?.[0] || 'Limited price/sales history detected; scenarios use a conservative elasticity approximation.'}
+                  This item has limited past sales or only one past price, so profit estimates use standard sales averages.
                 </p>
               </div>
             </div>
           )}
 
-          {/* Top Comparison Cards: Current Strategy vs #1 Highest-Profit Recommendation */}
+          {/* Top Cards: Current Selling Price vs #1 Best Price */}
           {recommended ? (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Current Baseline Card */}
               <div className="bg-[#121726] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -352,50 +397,49 @@ export const Recommendations = () => {
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                           : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                       }`}>
-                        {baseline.is_feasible ? 'Feasible' : 'Outside Rules'}
+                        {baseline.is_feasible ? 'Follows Rules' : 'Outside Rules'}
                       </span>
                     )}
                   </div>
                   <h2 className="text-3xl font-extrabold text-white">
                     ₹{(baseline?.candidate_price ?? recommendations.current_price).toFixed(2)}
                   </h2>
-                  <p className="text-xs text-slate-400 mt-1">Active Product Price</p>
+                  <p className="text-xs text-slate-400 mt-1">Active Shop Price</p>
                 </div>
 
                 {baseline ? (
                   <div className="mt-5 pt-4 border-t border-slate-800 grid grid-cols-2 gap-3 text-xs">
                     <div>
-                      <p className="text-slate-400">Fulfilled / Pred. Demand</p>
+                      <p className="text-slate-400">Expected / Stock-Capped Sales</p>
                       <p className="font-bold text-white mt-0.5">
                         {baseline.fulfilled_demand ?? baseline.predicted_demand} / {baseline.raw_predicted_demand ?? baseline.predicted_demand} units
                       </p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Profit Margin</p>
+                      <p className="text-slate-400">Profit %</p>
                       <p className="font-bold text-purple-300 mt-0.5">{baseline.profit_margin_pct}%</p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Expected Revenue</p>
+                      <p className="text-slate-400">Total Sales Amount</p>
                       <p className="font-bold text-slate-200 mt-0.5">₹{baseline.estimated_revenue.toFixed(2)}</p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Expected Profit</p>
+                      <p className="text-slate-400">Profit Earned</p>
                       <p className="font-bold text-emerald-400 mt-0.5">₹{baseline.estimated_profit.toFixed(2)}</p>
                     </div>
                   </div>
                 ) : (
-                  <p className="mt-5 text-xs text-slate-500">Current price baseline outside evaluated range.</p>
+                  <p className="mt-5 text-xs text-slate-500">Current price is outside the checked range.</p>
                 )}
               </div>
 
-              {/* #1 Ranked Highest-Profit Recommendation */}
               <div className="lg:col-span-2 bg-gradient-to-r from-purple-950/60 via-[#121726] to-indigo-950/60 border border-purple-500/40 rounded-2xl p-6 shadow-2xl flex flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
                         <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                        <span>RANK #1 — HIGHEST EXPECTED PROFIT</span>
+                        <span>#1 BEST SUGGESTED PRICE</span>
                       </div>
                       <ApprovalBadge status={recommended.approval_status} />
                     </div>
@@ -410,9 +454,13 @@ export const Recommendations = () => {
                     )}
                   </div>
 
+                  <p className="text-xs text-slate-300 mb-4">
+                    This price is expected to give you the best profit while following your shop's price rules.
+                  </p>
+
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
                     <div>
-                      <p className="text-xs font-semibold text-slate-400">Recommended Price</p>
+                      <p className="text-xs font-semibold text-slate-400">Suggested Selling Price</p>
                       <h2 className="text-3xl font-extrabold text-white mt-1">₹{recommended.candidate_price.toFixed(2)}</h2>
                       <p className="text-xs text-purple-300 font-semibold mt-1">
                         {recommended.promotion_type === 'No Promotion'
@@ -422,25 +470,25 @@ export const Recommendations = () => {
                     </div>
 
                     <div className="bg-[#181E30]/80 rounded-xl p-3.5 border border-slate-800 text-center">
-                      <p className="text-[11px] text-slate-400">Fulfilled / Pred. Demand</p>
+                      <p className="text-[11px] text-slate-400">Units Sold (Stock Applied)</p>
                       <p className="text-lg font-bold text-white mt-1">
                         {recommended.fulfilled_demand ?? recommended.predicted_demand} units
                       </p>
                       <p className="text-[10px] text-slate-400">
-                        Pred: {recommended.raw_predicted_demand ?? recommended.predicted_demand}
-                        {recommended.inventory_capped ? ' (Stock capped)' : ''}
+                        Expected: {recommended.raw_predicted_demand ?? recommended.predicted_demand}
+                        {recommended.inventory_capped ? ' (Stock limit)' : ''}
                       </p>
                     </div>
 
                     <div className="bg-[#181E30]/80 rounded-xl p-3.5 border border-slate-800 text-center">
-                      <p className="text-[11px] text-slate-400">Expected Revenue</p>
+                      <p className="text-[11px] text-slate-400">Total Sales Amount</p>
                       <p className="text-lg font-bold text-slate-100 mt-1">₹{recommended.estimated_revenue.toFixed(2)}</p>
                     </div>
 
                     <div className="bg-[#181E30]/80 rounded-xl p-3.5 border border-slate-800 text-center">
-                      <p className="text-[11px] text-slate-400">Expected Profit</p>
+                      <p className="text-[11px] text-slate-400">Profit Earned (7 Days)</p>
                       <p className="text-xl font-bold text-emerald-400 mt-1">₹{recommended.estimated_profit.toFixed(2)}</p>
-                      <p className="text-[10px] text-purple-300 mt-0.5">{recommended.profit_margin_pct}% margin</p>
+                      <p className="text-[10px] text-purple-300 mt-0.5">{recommended.profit_margin_pct}% profit</p>
                     </div>
                   </div>
                 </div>
@@ -448,7 +496,7 @@ export const Recommendations = () => {
                 <div className="mt-5 pt-4 border-t border-purple-900/30 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
                   <span className="flex items-center gap-1.5 text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
-                    Safe Price Band: ₹{recommendations.min_allowed_price.toFixed(2)} – ₹{recommendations.max_allowed_price.toFixed(2)}
+                    Safe Price Range: ₹{recommendations.min_allowed_price.toFixed(2)} – ₹{recommendations.max_allowed_price.toFixed(2)}
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
                     {recommended.approval_status !== 'APPLIED' && (
@@ -484,21 +532,21 @@ export const Recommendations = () => {
             </div>
           ) : (
             <div className="p-8 text-center bg-[#121726] rounded-2xl border border-rose-500/30 text-rose-400 space-y-2">
-              <p className="font-semibold">No feasible scenario found for your current pricing rules.</p>
+              <p className="font-semibold">No selling price fits all of your current shop rules.</p>
               {recommendations.conflict_reasons?.map((r, i) => (
                 <p key={i} className="text-xs text-rose-300">• {r}</p>
               ))}
             </div>
           )}
 
-          {/* Visual Comparison Chart + Selected Scenario Review Panel */}
+          {/* Chart + Selected Option Review Card */}
           {chartData.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 bg-[#121726] border border-slate-800 rounded-2xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
-                    <h3 className="text-sm font-bold text-white">Top {recommendations.scenarios.length} Scenarios Comparison</h3>
-                    <p className="text-xs text-slate-400">Ordered by maximum expected 7-day gross profit</p>
+                    <h3 className="text-sm font-bold text-white">Compare Top {recommendations.scenarios.length} Price Options</h3>
+                    <p className="text-xs text-slate-400">Ranked from highest profit earned to lowest</p>
                   </div>
                   <div className="flex items-center gap-1.5 bg-[#181E30] p-1 rounded-xl border border-slate-800 text-xs">
                     <button
@@ -507,7 +555,7 @@ export const Recommendations = () => {
                         chartMetric === 'financials' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Profit & Revenue
+                      Profit & Total Sales
                     </button>
                     <button
                       onClick={() => setChartMetric('units')}
@@ -515,7 +563,7 @@ export const Recommendations = () => {
                         chartMetric === 'units' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Fulfilled Units
+                      Expected Units Sold
                     </button>
                   </div>
                 </div>
@@ -528,8 +576,8 @@ export const Recommendations = () => {
                         <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                         <Tooltip contentStyle={{ backgroundColor: '#181E30', borderColor: '#334155', borderRadius: '10px', color: '#FFF' }} />
                         <Legend wrapperStyle={{ fontSize: '11px' }} />
-                        <Bar dataKey="profit" name="Expected Profit (₹)" fill="#10B981" radius={[5, 5, 0, 0]} />
-                        <Bar dataKey="revenue" name="Expected Revenue (₹)" fill="#8B5CF6" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="profit" name="Profit Earned (₹)" fill="#10B981" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="revenue" name="Total Sales Amount (₹)" fill="#8B5CF6" radius={[5, 5, 0, 0]} />
                       </BarChart>
                     ) : (
                       <BarChart data={chartData}>
@@ -537,25 +585,24 @@ export const Recommendations = () => {
                         <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                         <Tooltip contentStyle={{ backgroundColor: '#181E30', borderColor: '#334155', borderRadius: '10px', color: '#FFF' }} />
                         <Legend wrapperStyle={{ fontSize: '11px' }} />
-                        <Bar dataKey="units" name="Fulfilled Demand (Units)" fill="#6366F1" radius={[5, 5, 0, 0]} />
+                        <Bar dataKey="units" name="Units Sold (with Stock Limit)" fill="#6366F1" radius={[5, 5, 0, 0]} />
                       </BarChart>
                     )}
                   </ResponsiveContainer>
                 </div>
               </div>
 
-              {/* Selected Scenario Review & Decision Panel */}
               <div className="bg-[#121726] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
                       <GitCompare className="w-4 h-4 text-purple-400" />
-                      <span>Review Selected Scenario</span>
+                      <span>Review Selected Option</span>
                     </h3>
                     {focusedScenario && <ApprovalBadge status={focusedScenario.approval_status} />}
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Select any row in the Top 5 table to review, approve, reject, or confirm applying its price.
+                    Click any row in the Top 5 table to check its price and approve or reject it.
                   </p>
 
                   {focusedScenario ? (
@@ -567,7 +614,7 @@ export const Recommendations = () => {
                         </div>
                         <ArrowRight className="w-4 h-4 text-slate-500" />
                         <div className="text-right">
-                          <p className="text-[10px] text-purple-300 font-bold">RANK #{focusedScenario.rank} PRICE</p>
+                          <p className="text-[10px] text-purple-300 font-bold">OPTION #{focusedScenario.rank}</p>
                           <p className="font-bold text-white text-sm">₹{focusedScenario.candidate_price.toFixed(2)}</p>
                           <p className="text-[10px] text-slate-400">
                             {focusedScenario.promotion_type === 'No Promotion' ? 'Regular Price' : `${focusedScenario.discount_pct}% Off`}
@@ -576,21 +623,21 @@ export const Recommendations = () => {
                       </div>
 
                       <div className="flex justify-between py-1.5 border-b border-slate-800/70">
-                        <span className="text-slate-400">Predicted / Fulfilled Demand</span>
+                        <span className="text-slate-400">Expected / Stock-Capped Sales</span>
                         <span className="font-semibold text-white">
                           {focusedScenario.raw_predicted_demand ?? focusedScenario.predicted_demand} / {focusedScenario.fulfilled_demand ?? focusedScenario.predicted_demand} units
                         </span>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-slate-800/70">
-                        <span className="text-slate-400">Expected Revenue</span>
+                        <span className="text-slate-400">Total Sales Amount</span>
                         <span className="font-semibold text-slate-200">₹{focusedScenario.estimated_revenue.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-slate-800/70">
-                        <span className="text-slate-400">Expected Profit</span>
+                        <span className="text-slate-400">Profit Earned</span>
                         <span className="font-bold text-emerald-400">₹{focusedScenario.estimated_profit.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between py-1.5">
-                        <span className="text-slate-400">Profit Margin</span>
+                        <span className="text-slate-400">Profit %</span>
                         <span className="font-semibold text-purple-300">{focusedScenario.profit_margin_pct}%</span>
                       </div>
                     </div>
@@ -628,23 +675,23 @@ export const Recommendations = () => {
             </div>
           )}
 
-          {/* Top 5 Ranked Scenarios Table */}
+          {/* Top 5 Ranked Suggested Prices Table */}
           <div className="bg-[#121726] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
             <div className="p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Top {recommendations.scenarios.length} Ranked Feasible Scenarios
+                  Top {recommendations.scenarios.length} Suggested Price Options
                 </h3>
                 <span className="text-xs text-slate-400">
-                  Max 5 recommendations • {recommendations.filter_summary?.feasible_count ?? recommendations.scenarios.length} feasible evaluated • {recommendations.filter_summary?.rejected_count ?? recommendations.infeasible_scenarios_count ?? 0} filtered out by rules
+                  Up to 5 best options • {recommendations.filter_summary?.feasible_count ?? recommendations.scenarios.length} follow your rules • {recommendations.filter_summary?.rejected_count ?? recommendations.infeasible_scenarios_count ?? 0} blocked by price rules
                 </span>
               </div>
-              {recommendations.rejected_scenarios?.length > 0 && (
+              {rejectedList.length > 0 && (
                 <button
                   onClick={() => setShowRejected((v) => !v)}
                   className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#181E30] border border-slate-700 text-slate-300 hover:text-white transition"
                 >
-                  {showRejected ? 'Hide Filtered-Out Scenarios' : `Show Filtered-Out (${recommendations.rejected_scenarios.length})`}
+                  {showRejected ? 'Hide Blocked Prices' : `Show Blocked Prices (${rejectedList.length})`}
                 </button>
               )}
             </div>
@@ -653,16 +700,16 @@ export const Recommendations = () => {
               <table className="w-full text-left text-xs text-slate-300">
                 <thead className="bg-[#181E30] text-slate-400 border-b border-slate-800">
                   <tr>
-                    <th className="px-4 py-3.5">Rank</th>
-                    <th className="px-4 py-3.5">Current Price</th>
-                    <th className="px-4 py-3.5">Recommended Price</th>
-                    <th className="px-4 py-3.5">Offer Type</th>
-                    <th className="px-4 py-3.5">Pred. Demand</th>
-                    <th className="px-4 py-3.5">Fulfilled Demand</th>
-                    <th className="px-4 py-3.5">Expected Revenue</th>
-                    <th className="px-4 py-3.5">Expected Profit</th>
-                    <th className="px-4 py-3.5">Approval Status</th>
-                    <th className="px-4 py-3.5 text-right">Actions</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Rank</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Current Price</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Suggested Price</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Offer Type</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Expected Units to Sell</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Units Sold (With Stock)</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Total Sales Amount</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Profit Earned</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">Approval Status</th>
+                    <th className="px-4 py-3.5 text-right whitespace-nowrap">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60">
@@ -702,7 +749,7 @@ export const Recommendations = () => {
                       <td className="px-4 py-4 text-white whitespace-nowrap">
                         {sc.fulfilled_demand ?? sc.predicted_demand} units
                         {sc.inventory_capped && (
-                          <span className="ml-1.5 text-[10px] text-amber-300">(capped)</span>
+                          <span className="ml-1.5 text-[10px] text-amber-300">(stock cap)</span>
                         )}
                       </td>
                       <td className="px-4 py-4 text-slate-200 whitespace-nowrap">₹{sc.estimated_revenue.toFixed(2)}</td>
@@ -750,55 +797,96 @@ export const Recommendations = () => {
               </table>
             </div>
 
-            {showRejected && recommendations.rejected_scenarios?.length > 0 && (
-              <div className="border-t border-slate-800 bg-rose-950/10 p-5 space-y-3">
-                <h4 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
-                  Filtered-Out Scenarios (Blocked by Business Rules)
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                  {recommendations.rejected_scenarios.map((rj, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-[#121726] border border-rose-500/20 flex items-center justify-between gap-3">
-                      <div>
-                        <span className="font-bold text-white">₹{rj.candidate_price.toFixed(2)}</span>
-                        <span className="text-slate-400 ml-2">
-                          ({rj.promotion_type === 'No Promotion' ? 'Regular Price' : `${rj.discount_pct}% Discount`})
+            {showRejected && rejectedList.length > 0 && (
+              <div className="border-t border-slate-800 bg-rose-950/10">
+                <div className="p-5 space-y-3">
+                  <h4 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
+                    Prices Blocked by Your Shop Rules
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                    {paginatedRejected.map((rj, idx) => (
+                      <div key={idx} className="p-3 rounded-xl bg-[#121726] border border-rose-500/20 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className="font-bold text-white">₹{rj.candidate_price.toFixed(2)}</span>
+                          <span className="text-slate-400 ml-2">
+                            ({rj.promotion_type === 'No Promotion' ? 'Regular Price' : `${rj.discount_pct}% Discount`})
+                          </span>
+                          <p className="text-[11px] text-rose-300 mt-0.5 truncate" title={rj.constraint_notes?.join(' ')}>
+                            {rj.constraint_notes?.join(' ') || 'Breaks shop price rule'}
+                          </p>
+                        </div>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 flex-shrink-0">
+                          Blocked
                         </span>
-                        <p className="text-[11px] text-rose-300 mt-0.5">{rj.constraint_notes?.join(' ') || 'Constraint violation'}</p>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 flex-shrink-0">
-                        Rejected
-                      </span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
+                <Pagination
+                  page={rejectedPage}
+                  pageSize={rejectedPageSize}
+                  total={rejectedList.length}
+                  totalPages={rejectedTotalPages}
+                  onPageChange={setRejectedPage}
+                  onPageSizeChange={(nextSize) => {
+                    setRejectedPageSize(nextSize);
+                    setRejectedPage(1);
+                  }}
+                  itemLabel="blocked prices"
+                />
               </div>
             )}
           </div>
 
-          {/* Persisted Approval & Price Decision History */}
-          {reviewedHistory.length > 0 && (
-            <div className="bg-[#121726] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-              <div className="p-5 border-b border-slate-800 flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-bold text-white">Retailer Decision & Price History</h3>
-                  <p className="text-xs text-slate-400">Saved approved, rejected, and confirmed price applications for this product</p>
-                </div>
+          {/* Server-Side Paginated Shop Owner Decision History */}
+          <div className="bg-[#121726] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div className="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-white">Your Approved, Rejected & Applied Prices</h3>
+                <p className="text-xs text-slate-400">Saved history of price choices for this product</p>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-[#181E30] text-slate-400 border-b border-slate-800">
-                    <tr>
-                      <th className="px-4 py-3">Rank</th>
-                      <th className="px-4 py-3">Price Change</th>
-                      <th className="px-4 py-3">Offer</th>
-                      <th className="px-4 py-3">Fulfilled Demand</th>
-                      <th className="px-4 py-3">Expected Profit</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3 text-right">Updated At</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/60">
-                    {reviewedHistory.map((h) => (
+              <div className="flex flex-wrap items-center gap-1.5 bg-[#181E30] p-1 rounded-xl border border-slate-800 text-xs">
+                {[
+                  { key: 'REVIEWED', label: 'Reviewed' },
+                  { key: 'APPLIED', label: 'Applied' },
+                  { key: 'APPROVED', label: 'Approved' },
+                  { key: 'REJECTED', label: 'Rejected' },
+                  { key: 'ALL', label: 'All' },
+                ].map((f) => (
+                  <button
+                    key={f.key}
+                    onClick={() => {
+                      setHistoryStatusFilter(f.key);
+                      setHistoryPage(1);
+                    }}
+                    className={`px-3 py-1 rounded-lg font-semibold transition ${
+                      historyStatusFilter === f.key
+                        ? 'bg-purple-600 text-white'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead className="bg-[#181E30] text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <SortableHeader label="Rank" sortKey="rank" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} className="px-4 py-3" />
+                    <SortableHeader label="Price Change" sortKey="candidate_price" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} className="px-4 py-3" />
+                    <th className="px-4 py-3 whitespace-nowrap">Offer</th>
+                    <SortableHeader label="Units Sold" sortKey="fulfilled_demand" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} className="px-4 py-3" />
+                    <SortableHeader label="Profit Earned" sortKey="estimated_profit" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} className="px-4 py-3" />
+                    <SortableHeader label="Status" sortKey="approval_status" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} className="px-4 py-3" />
+                    <SortableHeader label="Updated At" sortKey="updated_at" currentSortBy={historySortBy} currentSortDir={historySortDir} onSort={handleHistorySort} align="right" className="px-4 py-3" />
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {historyItems.length > 0 ? (
+                    historyItems.map((h) => (
                       <tr key={h.scenario_id} className="hover:bg-slate-900/40">
                         <td className="px-4 py-3 font-semibold text-slate-300">#{h.rank}</td>
                         <td className="px-4 py-3 whitespace-nowrap">
@@ -816,12 +904,31 @@ export const Recommendations = () => {
                           {new Date(h.applied_at || h.decided_at || h.generated_at).toLocaleString()}
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                        No {historyStatusFilter.toLowerCase()} price decisions recorded yet for this product.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
-          )}
+
+            <Pagination
+              page={historyPage}
+              pageSize={historyPageSize}
+              total={historyTotal}
+              totalPages={historyTotalPages}
+              onPageChange={setHistoryPage}
+              onPageSizeChange={(nextSize) => {
+                setHistoryPageSize(nextSize);
+                setHistoryPage(1);
+              }}
+              itemLabel="history entries"
+            />
+          </div>
         </div>
       ) : null}
 
@@ -829,18 +936,18 @@ export const Recommendations = () => {
       {confirmApplyScenario && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
           <div className="bg-[#121726] border border-purple-500/40 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <h3 className="text-lg font-bold text-white">Confirm Price Application</h3>
+            <h3 className="text-lg font-bold text-white">Confirm Price Change</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              You are about to update the selling price of{' '}
+              Are you sure you want to update the selling price of{' '}
               <strong className="text-white">{recommendations?.product_name}</strong>{' '}
               from{' '}
               <strong className="text-slate-200">₹{recommendations?.current_price.toFixed(2)}</strong>{' '}
               to{' '}
               <strong className="text-emerald-400">₹{confirmApplyScenario.candidate_price.toFixed(2)}</strong>{' '}
-              (Expected 7-day gross profit: <strong className="text-emerald-400">₹{confirmApplyScenario.estimated_profit.toFixed(2)}</strong>).
+              (Expected 7-day profit earned: <strong className="text-emerald-400">₹{confirmApplyScenario.estimated_profit.toFixed(2)}</strong>)?
             </p>
             <div className="p-3 rounded-xl bg-[#181E30] border border-slate-800 text-[11px] text-slate-400">
-              PriceWise never changes prices automatically. Confirming records this change and updates the active product price.
+              PriceWise never changes prices automatically. Confirming saves this choice and updates the active product price.
             </div>
             <div className="flex items-center justify-end gap-2.5 pt-2">
               <button

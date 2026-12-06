@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Bell, Store, LogOut, ChevronDown, CheckCircle2, AlertTriangle, Sparkles, X } from 'lucide-react';
+import { Bell, Store, LogOut, ChevronDown, CheckCircle2, AlertTriangle, Sparkles, X, Menu } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useShop } from '../../context/ShopContext';
 import { useNavigate } from 'react-router-dom';
 
-export const Header = () => {
+export const Header = ({ onOpenMenu }) => {
   const { user, logout } = useAuth();
   const { shops, activeShop, selectShop } = useShop();
   const [showNotifications, setShowNotifications] = useState(false);
@@ -25,24 +25,24 @@ export const Header = () => {
   const sampleNotifications = [
     {
       id: 1,
-      title: 'CSV Data Validated',
-      desc: '12,310 sales records successfully ingested for FreshMart.',
+      title: 'Sales File Ready',
+      desc: 'Your past sales records have been checked and saved.',
       time: '10m ago',
       icon: CheckCircle2,
       color: 'text-emerald-400 bg-emerald-500/10'
     },
     {
       id: 2,
-      title: 'Pricing Rules Updated',
-      desc: 'Valid range ₹57.80 - ₹68.00 set for Amul Milk 1L.',
+      title: 'Price Rules Saved',
+      desc: 'Your safe price range is updated for your selected product.',
       time: '1h ago',
       icon: Sparkles,
       color: 'text-purple-400 bg-purple-500/10'
     },
     {
       id: 3,
-      title: 'Data Sufficiency Alert',
-      desc: 'New Chips needs historical sales data (Cold Start).',
+      title: 'More Sales History Needed',
+      desc: 'New items with not enough sales history use simple averages.',
       time: '3h ago',
       icon: AlertTriangle,
       color: 'text-amber-400 bg-amber-500/10'
@@ -50,9 +50,19 @@ export const Header = () => {
   ];
 
   return (
-    <header className="h-16 bg-[#0F1424]/90 backdrop-blur border-b border-slate-800/80 px-8 flex items-center justify-between sticky top-0 z-30">
-      {/* Active Shop Selector Dropdown */}
+    <header className="h-16 bg-[#0F1424]/90 backdrop-blur border-b border-slate-800/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+      {/* Mobile Menu + Active Shop Selector Dropdown */}
       <div className="flex items-center gap-3">
+        {onOpenMenu && (
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+            aria-label="Open menu"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        )}
         <div className="relative inline-block text-left">
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-200">
             <Store className="w-4 h-4 text-purple-400" />

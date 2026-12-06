@@ -1,0 +1,501 @@
+Date,Product_ID,Product_Name,Category,Selling_Price,Cost_Price,Units_Sold,Promotion_Type,Discount_Percentage,Inventory,MRP
+2026-09-12,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,57,Percentage Discount,14.7,178,68.00
+2026-09-13,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,49,Percentage Discount,14.7,174,68.00
+2026-09-14,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,45,Percentage Discount,14.7,174,68.00
+2026-09-15,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,44,Percentage Discount,14.7,170,68.00
+2026-09-16,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,50,Percentage Discount,14.7,170,68.00
+2026-09-17,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,49,Percentage Discount,14.7,166,68.00
+2026-09-18,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,52,Percentage Discount,14.7,164,68.00
+2026-09-19,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,48,Percentage Discount,11.8,161,68.00
+2026-09-20,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,52,Percentage Discount,11.8,159,68.00
+2026-09-21,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,40,Percentage Discount,11.8,159,68.00
+2026-09-22,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,42,Percentage Discount,11.8,157,68.00
+2026-09-23,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,45,Percentage Discount,11.8,157,68.00
+2026-09-24,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,40,Percentage Discount,11.8,157,68.00
+2026-09-25,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,42,Percentage Discount,11.8,155,68.00
+2026-09-26,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,50,Percentage Discount,5.9,155,68.00
+2026-09-27,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,49,Percentage Discount,5.9,151,68.00
+2026-09-28,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,38,Percentage Discount,5.9,148,68.00
+2026-09-29,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,42,Percentage Discount,5.9,146,68.00
+2026-09-30,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,44,Percentage Discount,5.9,142,68.00
+2026-10-01,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,36,Percentage Discount,5.9,141,68.00
+2026-10-02,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,44,Percentage Discount,5.9,137,68.00
+2026-10-03,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,42,None,0.0,135,68.00
+2026-10-04,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,38,None,0.0,132,68.00
+2026-10-05,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,31,None,0.0,131,68.00
+2026-10-06,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,38,None,0.0,128,68.00
+2026-10-07,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,33,None,0.0,125,68.00
+2026-10-08,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,31,None,0.0,124,68.00
+2026-10-09,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,31,None,0.0,123,68.00
+2026-10-10,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,60,Percentage Discount,14.7,123,68.00
+2026-10-11,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,57,Percentage Discount,14.7,121,68.00
+2026-10-12,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,51,Percentage Discount,14.7,120,68.00
+2026-10-13,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,50,Percentage Discount,14.7,120,68.00
+2026-10-14,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,47,Percentage Discount,14.7,118,68.00
+2026-10-15,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,52,Percentage Discount,14.7,116,68.00
+2026-10-16,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,46,Percentage Discount,14.7,115,68.00
+2026-10-17,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,54,Percentage Discount,11.8,111,68.00
+2026-10-18,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,57,Percentage Discount,11.8,109,68.00
+2026-10-19,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,46,Percentage Discount,11.8,108,68.00
+2026-10-20,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,49,Percentage Discount,11.8,104,68.00
+2026-10-21,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,46,Percentage Discount,11.8,103,68.00
+2026-10-22,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,47,Percentage Discount,11.8,101,68.00
+2026-10-23,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,40,Percentage Discount,11.8,101,68.00
+2026-10-24,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,45,Percentage Discount,5.9,101,68.00
+2026-10-25,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,46,Percentage Discount,5.9,100,68.00
+2026-10-26,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,37,Percentage Discount,5.9,98,68.00
+2026-10-27,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,39,Percentage Discount,5.9,94,68.00
+2026-10-28,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,37,Percentage Discount,5.9,92,68.00
+2026-10-29,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,39,Percentage Discount,5.9,88,68.00
+2026-10-30,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,43,Percentage Discount,5.9,85,68.00
+2026-10-31,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,39,None,0.0,81,68.00
+2026-11-01,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,39,None,0.0,77,68.00
+2026-11-02,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,32,None,0.0,75,68.00
+2026-11-03,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,32,None,0.0,73,68.00
+2026-11-04,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,37,None,0.0,71,68.00
+2026-11-05,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,35,None,0.0,71,68.00
+2026-11-06,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,35,None,0.0,71,68.00
+2026-11-07,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,51,Percentage Discount,14.7,70,68.00
+2026-11-08,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,59,Percentage Discount,14.7,66,68.00
+2026-11-09,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,43,Percentage Discount,14.7,63,68.00
+2026-11-10,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,46,Percentage Discount,14.7,62,68.00
+2026-11-11,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,53,Percentage Discount,14.7,59,68.00
+2026-11-12,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,49,Percentage Discount,14.7,55,68.00
+2026-11-13,MLK101,Amul Gold Milk 1L,Dairy,58.00,52.00,48,Percentage Discount,14.7,52,68.00
+2026-11-14,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,55,Percentage Discount,11.8,52,68.00
+2026-11-15,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,57,Percentage Discount,11.8,50,68.00
+2026-11-16,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,48,Percentage Discount,11.8,47,68.00
+2026-11-17,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,42,Percentage Discount,11.8,45,68.00
+2026-11-18,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,40,Percentage Discount,11.8,45,68.00
+2026-11-19,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,43,Percentage Discount,11.8,42,68.00
+2026-11-20,MLK101,Amul Gold Milk 1L,Dairy,60.00,52.00,42,Percentage Discount,11.8,40,68.00
+2026-11-21,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,45,Percentage Discount,5.9,40,68.00
+2026-11-22,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,54,Percentage Discount,5.9,36,68.00
+2026-11-23,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,45,Percentage Discount,5.9,36,68.00
+2026-11-24,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,39,Percentage Discount,5.9,32,68.00
+2026-11-25,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,43,Percentage Discount,5.9,29,68.00
+2026-11-26,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,40,Percentage Discount,5.9,29,68.00
+2026-11-27,MLK101,Amul Gold Milk 1L,Dairy,64.00,52.00,45,Percentage Discount,5.9,29,68.00
+2026-11-28,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,40,None,0.0,29,68.00
+2026-11-29,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,38,None,0.0,26,68.00
+2026-11-30,MLK101,Amul Gold Milk 1L,Dairy,68.00,52.00,32,None,0.0,24,68.00
+2026-09-17,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,36,Percentage Discount,16.7,139,48.00
+2026-09-18,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,33,Percentage Discount,16.7,136,48.00
+2026-09-19,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,43,Percentage Discount,16.7,133,48.00
+2026-09-20,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,46,Percentage Discount,16.7,132,48.00
+2026-09-21,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,35,Percentage Discount,16.7,132,48.00
+2026-09-22,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,33,Percentage Discount,16.7,129,48.00
+2026-09-23,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,40,Percentage Discount,16.7,129,48.00
+2026-09-24,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,33,Percentage Discount,12.5,126,48.00
+2026-09-25,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,30,Percentage Discount,12.5,126,48.00
+2026-09-26,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,35,Percentage Discount,12.5,126,48.00
+2026-09-27,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,35,Percentage Discount,12.5,126,48.00
+2026-09-28,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,34,Percentage Discount,12.5,122,48.00
+2026-09-29,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,35,Percentage Discount,12.5,122,48.00
+2026-09-30,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,33,Percentage Discount,12.5,119,48.00
+2026-10-01,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,27,Percentage Discount,6.2,117,48.00
+2026-10-02,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,29,Percentage Discount,6.2,113,48.00
+2026-10-03,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,40,Percentage Discount,6.2,113,48.00
+2026-10-04,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,36,Percentage Discount,6.2,112,48.00
+2026-10-05,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,34,Percentage Discount,6.2,108,48.00
+2026-10-06,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,33,Percentage Discount,6.2,105,48.00
+2026-10-07,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,27,Percentage Discount,6.2,103,48.00
+2026-10-08,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,26,None,0.0,102,48.00
+2026-10-09,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,26,None,0.0,101,48.00
+2026-10-10,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,29,None,0.0,97,48.00
+2026-10-11,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,28,None,0.0,94,48.00
+2026-10-12,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,26,None,0.0,93,48.00
+2026-10-13,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,22,None,0.0,91,48.00
+2026-10-14,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,24,None,0.0,87,48.00
+2026-10-15,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,35,Percentage Discount,16.7,87,48.00
+2026-10-16,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,39,Percentage Discount,16.7,83,48.00
+2026-10-17,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,46,Percentage Discount,16.7,82,48.00
+2026-10-18,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,39,Percentage Discount,16.7,78,48.00
+2026-10-19,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,35,Percentage Discount,16.7,78,48.00
+2026-10-20,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,33,Percentage Discount,16.7,75,48.00
+2026-10-21,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,39,Percentage Discount,16.7,71,48.00
+2026-10-22,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,36,Percentage Discount,12.5,70,48.00
+2026-10-23,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,32,Percentage Discount,12.5,68,48.00
+2026-10-24,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,40,Percentage Discount,12.5,68,48.00
+2026-10-25,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,40,Percentage Discount,12.5,68,48.00
+2026-10-26,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,30,Percentage Discount,12.5,68,48.00
+2026-10-27,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,35,Percentage Discount,12.5,68,48.00
+2026-10-28,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,33,Percentage Discount,12.5,65,48.00
+2026-10-29,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,32,Percentage Discount,6.2,63,48.00
+2026-10-30,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,30,Percentage Discount,6.2,63,48.00
+2026-10-31,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,31,Percentage Discount,6.2,62,48.00
+2026-11-01,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,34,Percentage Discount,6.2,58,48.00
+2026-11-02,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,27,Percentage Discount,6.2,56,48.00
+2026-11-03,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,33,Percentage Discount,6.2,53,48.00
+2026-11-04,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,33,Percentage Discount,6.2,50,48.00
+2026-11-05,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,27,None,0.0,48,48.00
+2026-11-06,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,24,None,0.0,44,48.00
+2026-11-07,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,26,None,0.0,43,48.00
+2026-11-08,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,32,None,0.0,41,48.00
+2026-11-09,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,27,None,0.0,39,48.00
+2026-11-10,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,22,None,0.0,37,48.00
+2026-11-11,BRD201,Britannia Brown Bread,Bakery,48.00,34.00,25,None,0.0,37,48.00
+2026-11-12,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,32,Percentage Discount,16.7,35,48.00
+2026-11-13,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,38,Percentage Discount,16.7,32,48.00
+2026-11-14,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,44,Percentage Discount,16.7,28,48.00
+2026-11-15,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,38,Percentage Discount,16.7,25,48.00
+2026-11-16,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,35,Percentage Discount,16.7,25,48.00
+2026-11-17,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,36,Percentage Discount,16.7,24,48.00
+2026-11-18,BRD201,Britannia Brown Bread,Bakery,40.00,34.00,33,Percentage Discount,16.7,21,48.00
+2026-11-19,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,36,Percentage Discount,12.5,20,48.00
+2026-11-20,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,33,Percentage Discount,12.5,17,48.00
+2026-11-21,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,36,Percentage Discount,12.5,16,48.00
+2026-11-22,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,39,Percentage Discount,12.5,12,48.00
+2026-11-23,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,35,Percentage Discount,12.5,12,48.00
+2026-11-24,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,31,Percentage Discount,12.5,11,48.00
+2026-11-25,BRD201,Britannia Brown Bread,Bakery,42.00,34.00,32,Percentage Discount,12.5,10,48.00
+2026-11-26,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,34,Percentage Discount,6.2,10,48.00
+2026-11-27,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,31,Percentage Discount,6.2,10,48.00
+2026-11-28,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,35,Percentage Discount,6.2,10,48.00
+2026-11-29,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,36,Percentage Discount,6.2,10,48.00
+2026-11-30,BRD201,Britannia Brown Bread,Bakery,45.00,34.00,27,Percentage Discount,6.2,10,48.00
+2026-09-22,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,21,Percentage Discount,13.8,109,145.00
+2026-09-23,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,21,Percentage Discount,13.8,108,145.00
+2026-09-24,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,23,Percentage Discount,13.8,105,145.00
+2026-09-25,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,21,Percentage Discount,13.8,104,145.00
+2026-09-26,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,24,Percentage Discount,13.8,100,145.00
+2026-09-27,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,24,Percentage Discount,13.8,96,145.00
+2026-09-28,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,23,Percentage Discount,13.8,93,145.00
+2026-09-29,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,20,Percentage Discount,10.3,93,145.00
+2026-09-30,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,23,Percentage Discount,10.3,90,145.00
+2026-10-01,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,23,Percentage Discount,10.3,87,145.00
+2026-10-02,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,19,Percentage Discount,10.3,83,145.00
+2026-10-03,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,23,Percentage Discount,10.3,80,145.00
+2026-10-04,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,26,Percentage Discount,10.3,79,145.00
+2026-10-05,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,20,Percentage Discount,10.3,79,145.00
+2026-10-06,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,18,Percentage Discount,4.8,76,145.00
+2026-10-07,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,22,Percentage Discount,4.8,74,145.00
+2026-10-08,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,20,Percentage Discount,4.8,74,145.00
+2026-10-09,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,19,Percentage Discount,4.8,70,145.00
+2026-10-10,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,25,Percentage Discount,4.8,70,145.00
+2026-10-11,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,25,Percentage Discount,4.8,70,145.00
+2026-10-12,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,18,Percentage Discount,4.8,67,145.00
+2026-10-13,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,15,None,0.0,67,145.00
+2026-10-14,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,16,None,0.0,66,145.00
+2026-10-15,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,16,None,0.0,65,145.00
+2026-10-16,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,16,None,0.0,64,145.00
+2026-10-17,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,20,None,0.0,64,145.00
+2026-10-18,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,20,None,0.0,64,145.00
+2026-10-19,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,18,None,0.0,61,145.00
+2026-10-20,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,20,Percentage Discount,13.8,61,145.00
+2026-10-21,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,22,Percentage Discount,13.8,59,145.00
+2026-10-22,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,21,Percentage Discount,13.8,58,145.00
+2026-10-23,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,24,Percentage Discount,13.8,54,145.00
+2026-10-24,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,25,Percentage Discount,13.8,54,145.00
+2026-10-25,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,24,Percentage Discount,13.8,50,145.00
+2026-10-26,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,22,Percentage Discount,13.8,48,145.00
+2026-10-27,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,21,Percentage Discount,10.3,47,145.00
+2026-10-28,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,20,Percentage Discount,10.3,47,145.00
+2026-10-29,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,20,Percentage Discount,10.3,47,145.00
+2026-10-30,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,23,Percentage Discount,10.3,44,145.00
+2026-10-31,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,25,Percentage Discount,10.3,44,145.00
+2026-11-01,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,27,Percentage Discount,10.3,42,145.00
+2026-11-02,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,21,Percentage Discount,10.3,41,145.00
+2026-11-03,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,17,Percentage Discount,4.8,39,145.00
+2026-11-04,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,22,Percentage Discount,4.8,37,145.00
+2026-11-05,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,21,Percentage Discount,4.8,36,145.00
+2026-11-06,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,22,Percentage Discount,4.8,34,145.00
+2026-11-07,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,25,Percentage Discount,4.8,34,145.00
+2026-11-08,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,25,Percentage Discount,4.8,34,145.00
+2026-11-09,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,138.00,112.00,18,Percentage Discount,4.8,31,145.00
+2026-11-10,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,16,None,0.0,30,145.00
+2026-11-11,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,15,None,0.0,30,145.00
+2026-11-12,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,16,None,0.0,29,145.00
+2026-11-13,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,15,None,0.0,29,145.00
+2026-11-14,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,19,None,0.0,25,145.00
+2026-11-15,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,21,None,0.0,24,145.00
+2026-11-16,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,145.00,112.00,15,None,0.0,24,145.00
+2026-11-17,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,24,Percentage Discount,13.8,20,145.00
+2026-11-18,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,22,Percentage Discount,13.8,18,145.00
+2026-11-19,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,22,Percentage Discount,13.8,16,145.00
+2026-11-20,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,25,Percentage Discount,13.8,16,145.00
+2026-11-21,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,29,Percentage Discount,13.8,12,145.00
+2026-11-22,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,27,Percentage Discount,13.8,10,145.00
+2026-11-23,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,125.00,112.00,23,Percentage Discount,13.8,10,145.00
+2026-11-24,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,19,Percentage Discount,10.3,10,145.00
+2026-11-25,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,20,Percentage Discount,10.3,10,145.00
+2026-11-26,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,23,Percentage Discount,10.3,10,145.00
+2026-11-27,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,22,Percentage Discount,10.3,10,145.00
+2026-11-28,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,25,Percentage Discount,10.3,10,145.00
+2026-11-29,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,26,Percentage Discount,10.3,10,145.00
+2026-11-30,OIL301,Fortune Sunflower Oil 1L,Cooking Oils,130.00,112.00,19,Percentage Discount,10.3,10,145.00
+2026-09-27,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,20,Percentage Discount,12.7,95,275.00
+2026-09-28,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,17,Percentage Discount,12.7,93,275.00
+2026-09-29,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,90,275.00
+2026-09-30,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,16,Percentage Discount,12.7,89,275.00
+2026-10-01,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,19,Percentage Discount,12.7,85,275.00
+2026-10-02,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,15,Percentage Discount,12.7,85,275.00
+2026-10-03,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,19,Percentage Discount,12.7,81,275.00
+2026-10-04,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,19,Percentage Discount,7.3,77,275.00
+2026-10-05,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,16,Percentage Discount,7.3,76,275.00
+2026-10-06,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,15,Percentage Discount,7.3,76,275.00
+2026-10-07,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,14,Percentage Discount,7.3,72,275.00
+2026-10-08,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,17,Percentage Discount,7.3,70,275.00
+2026-10-09,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,15,Percentage Discount,7.3,70,275.00
+2026-10-10,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,19,Percentage Discount,7.3,66,275.00
+2026-10-11,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,16,None,1.8,65,275.00
+2026-10-12,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,62,275.00
+2026-10-13,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,59,275.00
+2026-10-14,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,56,275.00
+2026-10-15,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,52,275.00
+2026-10-16,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,12,None,1.8,50,275.00
+2026-10-17,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,16,None,1.8,49,275.00
+2026-10-18,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,19,Percentage Discount,12.7,45,275.00
+2026-10-19,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,17,Percentage Discount,12.7,43,275.00
+2026-10-20,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,40,275.00
+2026-10-21,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,16,Percentage Discount,12.7,39,275.00
+2026-10-22,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,16,Percentage Discount,12.7,38,275.00
+2026-10-23,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,35,275.00
+2026-10-24,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,32,275.00
+2026-10-25,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,18,Percentage Discount,7.3,29,275.00
+2026-10-26,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,18,Percentage Discount,7.3,26,275.00
+2026-10-27,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,18,Percentage Discount,7.3,23,275.00
+2026-10-28,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,14,Percentage Discount,7.3,19,275.00
+2026-10-29,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,15,Percentage Discount,7.3,19,275.00
+2026-10-30,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,15,Percentage Discount,7.3,19,275.00
+2026-10-31,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,20,Percentage Discount,7.3,19,275.00
+2026-11-01,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,17,None,1.8,17,275.00
+2026-11-02,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,13,275.00
+2026-11-03,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,10,275.00
+2026-11-04,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,12,None,1.8,10,275.00
+2026-11-05,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-06,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-07,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,16,None,1.8,10,275.00
+2026-11-08,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,22,Percentage Discount,12.7,10,275.00
+2026-11-09,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,10,275.00
+2026-11-10,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,15,Percentage Discount,12.7,10,275.00
+2026-11-11,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,10,275.00
+2026-11-12,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,16,Percentage Discount,12.7,10,275.00
+2026-11-13,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,18,Percentage Discount,12.7,10,275.00
+2026-11-14,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,22,Percentage Discount,12.7,10,275.00
+2026-11-15,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,17,Percentage Discount,7.3,10,275.00
+2026-11-16,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,14,Percentage Discount,7.3,10,275.00
+2026-11-17,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,14,Percentage Discount,7.3,10,275.00
+2026-11-18,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,16,Percentage Discount,7.3,10,275.00
+2026-11-19,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,15,Percentage Discount,7.3,10,275.00
+2026-11-20,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,16,Percentage Discount,7.3,10,275.00
+2026-11-21,TEA401,Tata Tea Gold 500g,Beverages,255.00,210.00,19,Percentage Discount,7.3,10,275.00
+2026-11-22,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-23,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,10,275.00
+2026-11-24,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,12,None,1.8,10,275.00
+2026-11-25,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,13,None,1.8,10,275.00
+2026-11-26,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-27,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-28,TEA401,Tata Tea Gold 500g,Beverages,270.00,210.00,14,None,1.8,10,275.00
+2026-11-29,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,20,Percentage Discount,12.7,10,275.00
+2026-11-30,TEA401,Tata Tea Gold 500g,Beverages,240.00,210.00,16,Percentage Discount,12.7,10,275.00
+2026-09-26,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,41,Percentage Discount,15.3,199,85.00
+2026-09-27,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,50,Percentage Discount,15.3,199,85.00
+2026-09-28,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,41,Percentage Discount,15.3,198,85.00
+2026-09-29,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,37,Percentage Discount,15.3,196,85.00
+2026-09-30,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,42,Percentage Discount,15.3,194,85.00
+2026-10-02,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,40,Percentage Discount,15.3,194,85.00
+2026-10-03,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,46,Percentage Discount,15.3,193,85.00
+2026-10-04,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,37,Percentage Discount,8.2,191,85.00
+2026-10-05,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,32,Percentage Discount,8.2,189,85.00
+2026-10-06,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,185,85.00
+2026-10-07,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,181,85.00
+2026-10-08,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,36,Percentage Discount,8.2,180,85.00
+2026-10-09,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,38,Percentage Discount,8.2,177,85.00
+2026-10-10,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,43,Percentage Discount,8.2,174,85.00
+2026-10-11,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,32,None,3.5,172,85.00
+2026-10-12,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,27,None,3.5,170,85.00
+2026-10-14,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,28,None,3.5,167,85.00
+2026-10-15,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,32,None,3.5,165,85.00
+2026-10-16,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,32,None,3.5,163,85.00
+2026-10-17,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,38,None,3.5,160,85.00
+2026-10-18,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,38,None,3.5,157,85.00
+2026-10-19,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,37,Percentage Discount,15.3,155,85.00
+2026-10-20,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,37,Percentage Discount,15.3,153,85.00
+2026-10-21,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,36,Percentage Discount,15.3,152,85.00
+2026-10-22,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,42,Percentage Discount,15.3,150,85.00
+2026-10-24,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,51,Percentage Discount,15.3,149,85.00
+2026-10-25,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,46,Percentage Discount,15.3,148,85.00
+2026-10-26,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,41,Percentage Discount,15.3,147,85.00
+2026-10-27,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,32,Percentage Discount,8.2,145,85.00
+2026-10-28,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,141,85.00
+2026-10-29,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,137,85.00
+2026-10-30,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,133,85.00
+2026-10-31,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,45,Percentage Discount,8.2,133,85.00
+2026-11-01,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,46,Percentage Discount,8.2,132,85.00
+2026-11-02,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,31,Percentage Discount,8.2,131,85.00
+2026-11-03,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,31,None,3.5,130,85.00
+2026-11-05,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,28,None,3.5,127,85.00
+2026-11-06,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,33,None,3.5,124,85.00
+2026-11-07,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,37,None,3.5,122,85.00
+2026-11-08,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,38,None,3.5,119,85.00
+2026-11-09,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,32,None,3.5,117,85.00
+2026-11-10,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,28,None,3.5,114,85.00
+2026-11-11,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,42,Percentage Discount,15.3,112,85.00
+2026-11-12,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,36,Percentage Discount,15.3,111,85.00
+2026-11-13,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,43,Percentage Discount,15.3,108,85.00
+2026-11-15,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,51,Percentage Discount,15.3,107,85.00
+2026-11-16,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,37,Percentage Discount,15.3,105,85.00
+2026-11-17,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,42,Percentage Discount,15.3,103,85.00
+2026-11-18,BIS501,Parle-G Family Pack,Snacks & Biscuits,72.00,62.00,39,Percentage Discount,15.3,99,85.00
+2026-11-19,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,34,Percentage Discount,8.2,95,85.00
+2026-11-20,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,38,Percentage Discount,8.2,92,85.00
+2026-11-21,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,88,85.00
+2026-11-22,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,37,Percentage Discount,8.2,86,85.00
+2026-11-23,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,33,Percentage Discount,8.2,83,85.00
+2026-11-24,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,34,Percentage Discount,8.2,79,85.00
+2026-11-26,BIS501,Parle-G Family Pack,Snacks & Biscuits,78.00,62.00,39,Percentage Discount,8.2,75,85.00
+2026-11-27,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,33,None,3.5,72,85.00
+2026-11-28,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,33,None,3.5,69,85.00
+2026-11-29,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,36,None,3.5,68,85.00
+2026-11-30,BIS501,Parle-G Family Pack,Snacks & Biscuits,82.00,62.00,29,None,3.5,64,85.00
+2026-10-24,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,16,Percentage Discount,13.9,64,540.00
+2026-10-25,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,14,Percentage Discount,13.9,60,540.00
+2026-10-26,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,13,Percentage Discount,13.9,57,540.00
+2026-10-27,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,11,Percentage Discount,13.9,56,540.00
+2026-10-28,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,13,Percentage Discount,13.9,53,540.00
+2026-10-29,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,11,Percentage Discount,13.9,52,540.00
+2026-10-30,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,13,Percentage Discount,13.9,49,540.00
+2026-10-31,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,13,Percentage Discount,9.3,46,540.00
+2026-11-01,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,12,Percentage Discount,9.3,44,540.00
+2026-11-02,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,43,540.00
+2026-11-03,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,12,Percentage Discount,9.3,41,540.00
+2026-11-04,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,40,540.00
+2026-11-05,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,12,Percentage Discount,9.3,38,540.00
+2026-11-06,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,37,540.00
+2026-11-07,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,11,None,3.7,36,540.00
+2026-11-08,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,11,None,3.7,35,540.00
+2026-11-09,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,9,None,3.7,31,540.00
+2026-11-10,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,10,None,3.7,31,540.00
+2026-11-11,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,8,None,3.7,28,540.00
+2026-11-12,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,10,None,3.7,28,540.00
+2026-11-13,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,9,None,3.7,24,540.00
+2026-11-14,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,15,Percentage Discount,13.9,24,540.00
+2026-11-15,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,15,Percentage Discount,13.9,24,540.00
+2026-11-16,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,13,Percentage Discount,13.9,21,540.00
+2026-11-17,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,12,Percentage Discount,13.9,19,540.00
+2026-11-18,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,11,Percentage Discount,13.9,18,540.00
+2026-11-19,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,13,Percentage Discount,13.9,15,540.00
+2026-11-20,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,465.00,410.00,12,Percentage Discount,13.9,13,540.00
+2026-11-21,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,13,Percentage Discount,9.3,10,540.00
+2026-11-22,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,14,Percentage Discount,9.3,10,540.00
+2026-11-23,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,12,Percentage Discount,9.3,10,540.00
+2026-11-24,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,10,540.00
+2026-11-25,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,10,540.00
+2026-11-26,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,10,540.00
+2026-11-27,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,490.00,410.00,11,Percentage Discount,9.3,10,540.00
+2026-11-28,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,10,None,3.7,10,540.00
+2026-11-29,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,10,None,3.7,10,540.00
+2026-11-30,RCE601,India Gate Basmati Rice 5kg,Grains & Staples,520.00,410.00,9,None,3.7,10,540.00
+2026-09-30,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,146,65.00
+2026-10-01,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,143,65.00
+2026-10-02,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,139,65.00
+2026-10-03,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,27,None,7.7,137,65.00
+2026-10-04,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,25,None,7.7,137,65.00
+2026-10-05,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,135,65.00
+2026-10-06,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,19,None,7.7,131,65.00
+2026-10-07,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,21,None,7.7,130,65.00
+2026-10-08,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,128,65.00
+2026-10-09,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,126,65.00
+2026-10-10,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,27,None,7.7,124,65.00
+2026-10-11,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,26,None,7.7,123,65.00
+2026-10-12,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,121,65.00
+2026-10-13,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,121,65.00
+2026-10-14,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,119,65.00
+2026-10-15,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,115,65.00
+2026-10-16,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,111,65.00
+2026-10-17,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,107,65.00
+2026-10-18,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,104,65.00
+2026-10-19,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,102,65.00
+2026-10-20,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,99,65.00
+2026-10-21,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,21,None,7.7,98,65.00
+2026-10-22,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,94,65.00
+2026-10-23,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,91,65.00
+2026-10-24,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,27,None,7.7,89,65.00
+2026-10-25,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,85,65.00
+2026-10-26,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,85,65.00
+2026-10-27,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,19,None,7.7,81,65.00
+2026-10-28,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,21,None,7.7,80,65.00
+2026-10-29,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,78,65.00
+2026-10-30,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,74,65.00
+2026-10-31,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,71,65.00
+2026-11-01,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,25,None,7.7,71,65.00
+2026-11-02,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,68,65.00
+2026-11-03,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,68,65.00
+2026-11-04,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,65,65.00
+2026-11-05,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,63,65.00
+2026-11-06,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,21,None,7.7,62,65.00
+2026-11-07,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,27,None,7.7,60,65.00
+2026-11-08,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,57,65.00
+2026-11-09,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,54,65.00
+2026-11-10,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,51,65.00
+2026-11-11,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,51,65.00
+2026-11-12,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,49,65.00
+2026-11-13,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,49,65.00
+2026-11-14,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,29,None,7.7,45,65.00
+2026-11-15,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,26,None,7.7,44,65.00
+2026-11-16,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,20,None,7.7,44,65.00
+2026-11-17,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,21,None,7.7,43,65.00
+2026-11-18,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,39,65.00
+2026-11-19,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,37,65.00
+2026-11-20,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,33,65.00
+2026-11-21,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,27,None,7.7,31,65.00
+2026-11-22,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,29,None,7.7,27,65.00
+2026-11-23,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,24,65.00
+2026-11-24,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,20,65.00
+2026-11-25,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,24,None,7.7,16,65.00
+2026-11-26,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,13,65.00
+2026-11-27,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,23,None,7.7,10,65.00
+2026-11-28,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,26,None,7.7,10,65.00
+2026-11-29,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,28,None,7.7,10,65.00
+2026-11-30,SOP701,Dove Cream Beauty Bar,Personal Care,60.00,46.00,22,None,7.7,10,65.00
+2026-10-23,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,19,Percentage Discount,12.9,81,140.00
+2026-10-25,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,22,Percentage Discount,12.9,79,140.00
+2026-10-27,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,17,Percentage Discount,12.9,77,140.00
+2026-10-29,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,17,Percentage Discount,12.9,75,140.00
+2026-10-31,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,19,Percentage Discount,12.9,71,140.00
+2026-11-02,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,18,Percentage Discount,12.9,68,140.00
+2026-11-04,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,19,Percentage Discount,12.9,64,140.00
+2026-11-06,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,14,None,7.1,60,140.00
+2026-11-08,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,17,None,7.1,58,140.00
+2026-11-10,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,14,None,7.1,54,140.00
+2026-11-12,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,13,None,7.1,51,140.00
+2026-11-14,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,16,None,7.1,50,140.00
+2026-11-16,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,14,None,7.1,46,140.00
+2026-11-18,DET801,Surf Excel Easy Wash 1kg,Home Care,130.00,105.00,14,None,7.1,42,140.00
+2026-11-20,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,18,Percentage Discount,12.9,39,140.00
+2026-11-22,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,19,Percentage Discount,12.9,35,140.00
+2026-11-24,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,16,Percentage Discount,12.9,34,140.00
+2026-11-26,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,18,Percentage Discount,12.9,31,140.00
+2026-11-28,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,22,Percentage Discount,12.9,29,140.00
+2026-11-30,DET801,Surf Excel Easy Wash 1kg,Home Care,122.00,105.00,16,Percentage Discount,12.9,28,140.00
+2026-11-22,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,26,Percentage Discount,10.5,74,95.00
+2026-11-23,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,22,Percentage Discount,10.5,72,95.00
+2026-11-24,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,22,Percentage Discount,10.5,70,95.00
+2026-11-25,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,21,Percentage Discount,10.5,69,95.00
+2026-11-26,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,22,Percentage Discount,10.5,67,95.00
+2026-11-27,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,24,Percentage Discount,10.5,63,95.00
+2026-11-28,CHC901,Cadbury Dairy Milk Silk,Confectionery,85.00,68.00,27,Percentage Discount,10.5,61,95.00
+2026-11-29,CHC901,Cadbury Dairy Milk Silk,Confectionery,90.00,68.00,23,None,5.3,58,95.00
+2026-11-30,CHC901,Cadbury Dairy Milk Silk,Confectionery,90.00,68.00,20,None,5.3,58,95.00
+2026-11-25,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,10,None,10.4,45,240.00
+2026-11-26,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,9,None,10.4,41,240.00
+2026-11-27,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,8,None,10.4,38,240.00
+2026-11-28,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,10,None,10.4,38,240.00
+2026-11-29,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,11,None,10.4,37,240.00
+2026-11-30,HON902,Dabur Pure Honey 500g,Pantry & Spreads,215.00,175.00,10,None,10.4,37,240.00
+2026-11-23,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-24,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-25,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-26,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-27,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-28,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-29,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-30,COF951,Nescafe Classic Jar 100g,Beverages,320.00,260.00,0,None,5.9,60,340.00
+2026-11-24,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-25,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-26,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-27,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-28,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-29,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
+2026-11-30,OAT952,Quaker Rolled Oats 1kg,Breakfast & Cereals,185.00,148.00,0,None,7.0,50,199.00
